@@ -4,839 +4,534 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>冰箱食材菜单</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont,
-    "Microsoft YaHei", sans-serif;
-  color: #26352a;
-  background: #f6f8f5;
-}
-
-header {
-  padding: 15px;
-  background: white;
-  border-bottom: 1px solid #e0e8df;
-}
-
-header h1 {
-  font-size: 21px;
-  margin: 0;
-}
-
-header p {
-  font-size: 12px;
-  color: #758276;
-  margin: 5px 0 0;
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: 42% 58%;
-  height: calc(100dvh - 78px);
-  overflow: hidden;
-}
-
-.left, .right {
-  padding: 9px;
-  overflow-y: auto;
-}
-
-.left {
-  background: #edf5ec;
-  border-right: 1px solid #dbe8d9;
-}
-
-.right {
-  background: white;
-}
-
-h2 {
-  font-size: 15px;
-  margin: 8px 0 12px;
-}
-
-.search {
-  width: 100%;
-  padding: 10px 7px;
-  border: 1px solid #cbd8ca;
-  border-radius: 10px;
-  background: white;
-  font-size: 12px;
-}
-
-.category {
-  margin-top: 10px;
-  border-radius: 11px;
-  background: white;
-  overflow: hidden;
-}
-
-.category summary {
-  padding: 11px 8px;
-  font-weight: bold;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.ingredients {
-  padding: 4px 8px 9px;
-}
-
-.ingredient {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  padding: 6px 0;
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-
-.ingredient input {
-  accent-color: #398a4c;
-  width: 17px;
-  height: 17px;
-  flex-shrink: 0;
-}
-
-.clear {
-  width: 100%;
-  margin-top: 15px;
-  padding: 11px;
-  border: 0;
-  border-radius: 10px;
-  background: #d6ead6;
-  color: #246a36;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.tabs {
-  display: flex;
-  gap: 4px;
-  background: #eef3ed;
-  border-radius: 12px;
-  padding: 4px;
-}
-
-.tabs button {
-  flex: 1;
-  padding: 11px 3px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.tabs button.active {
-  background: #398a4c;
-  color: white;
-  font-weight: bold;
-}
-
-.count {
-  margin: 17px 0 10px;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.card {
-  border: 1px solid #e2e9e1;
-  border-radius: 12px;
-  padding: 11px;
-  margin-bottom: 9px;
-}
-
-.card h3 {
-  margin: 0 0 8px;
-  font-size: 13px;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.tag {
-  background: #e8f3e5;
-  color: #426c43;
-  padding: 4px 6px;
-  border-radius: 20px;
-  font-size: 11px;
-}
-
-.missing {
-  background: #fff0da;
-  color: #a66a22;
-}
-
-.note {
-  color: #888;
-  font-size: 11px;
-  margin-top: 8px;
-  line-height: 1.5;
-}
-
-.extra {
-  background: #fff5e5;
-  padding: 11px;
-  border-radius: 12px;
-  margin-top: 18px;
-}
-
-.extra summary {
-  font-size: 13px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.empty {
-  font-size: 12px;
-  color: #829085;
-  line-height: 1.8;
-  padding: 12px 0;
-}
-
-@media(max-width:400px) {
-  .layout {
-    grid-template-columns: 43% 57%;
-  }
-
-  .left, .right {
-    padding: 7px;
-  }
-
-  .card {
-    padding: 8px;
-  }
-
-  .card h3 {
-    font-size: 12px;
-  }
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;color:#26352a;background:#f6f8f5}
+header{padding:15px;background:white;border-bottom:1px solid #e0e8df}
+header h1{font-size:21px;margin:0}
+header p{font-size:12px;color:#758276;margin:5px 0 0}
+.layout{display:grid;grid-template-columns:42% 58%;height:calc(100dvh - 78px);overflow:hidden}
+.left,.right{padding:9px;overflow-y:auto}
+.left{background:#edf5ec;border-right:1px solid #dbe8d9}
+.right{background:white}
+h2{font-size:15px;margin:8px 0 12px}
+.search{width:100%;padding:10px 7px;border:1px solid #cbd8ca;border-radius:10px;background:white;font-size:12px}
+.category{margin-top:10px;border-radius:11px;background:white;overflow:hidden}
+.category summary{padding:11px 8px;font-weight:bold;font-size:13px;cursor:pointer}
+.ingredients{padding:4px 8px 9px}
+.ingredient{display:flex;gap:6px;align-items:center;padding:6px 0;font-size:12px;overflow-wrap:anywhere}
+.ingredient input{accent-color:#398a4c;width:17px;height:17px;flex-shrink:0}
+.clear{width:100%;margin-top:15px;padding:11px;border:0;border-radius:10px;background:#d6ead6;color:#246a36;font-weight:bold;cursor:pointer}
+.tabs{display:flex;gap:4px;background:#eef3ed;border-radius:12px;padding:4px}
+.tabs button{flex:1;padding:11px 3px;border:0;border-radius:9px;background:transparent;font-size:14px;cursor:pointer}
+.tabs button.active{background:#398a4c;color:white;font-weight:bold}
+.count{margin:17px 0 10px;font-size:14px;font-weight:bold}
+.card{border:1px solid #e2e9e1;border-radius:12px;padding:11px;margin-bottom:9px}
+.card h3{margin:0 0 8px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{background:#e8f3e5;color:#426c43;padding:4px 6px;border-radius:20px;font-size:11px}
+.missing{background:#fff0da;color:#a66a22}
+.note{color:#888;font-size:11px;margin-top:8px;line-height:1.5}
+.extra{background:#fff5e5;padding:11px;border-radius:12px;margin-top:18px}
+.extra summary{font-size:13px;font-weight:bold;cursor:pointer}
+.empty{font-size:12px;color:#829085;line-height:1.8;padding:12px 0}
+@media(max-width:400px){
+.layout{grid-template-columns:43% 57%}
+.left,.right{padding:7px}
+.card{padding:8px}
+.card h3{font-size:12px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>🥬 冰箱食材菜单</h1>
-  <p>选择现有食材，自动显示所有能做的菜</p>
+<h1>🥬 冰箱食材菜单</h1>
+<p>选择现有食材，自动显示所有能做的菜</p>
 </header>
 
 <div class="layout">
+<aside class="left">
+<h2>🧺 冰箱现有食材</h2>
+<input class="search" id="search" type="search" placeholder="搜索食材">
+<div id="categories"></div>
+<button class="clear" id="clear">清空选择</button>
+</aside>
 
-  <aside class="left">
-    <h2>🧺 冰箱现有食材</h2>
-
-    <input
-      class="search"
-      id="search"
-      type="search"
-      placeholder="搜索食材"
-    >
-
-    <div id="categories"></div>
-
-    <button class="clear" id="clear">
-      清空选择
-    </button>
-  </aside>
-
-  <main class="right">
-
-    <div class="tabs">
-      <button id="breakfast">早餐</button>
-      <button id="regular" class="active">正餐</button>
-    </div>
-
-    <div class="count" id="count">
-      正在读取菜谱……
-    </div>
-
-    <div id="results"></div>
-
-    <details class="extra">
-      <summary id="nearTitle">
-        还差1种食材的菜
-      </summary>
-      <div id="nearResults"></div>
-    </details>
-
-  </main>
-
+<main class="right">
+<div class="tabs">
+<button id="breakfast">早餐</button>
+<button id="regular" class="active">正餐</button>
+</div>
+<div class="count" id="count">正在读取菜谱……</div>
+<div id="results"></div>
+<details class="extra">
+<summary id="nearTitle">还差1种食材的菜</summary>
+<div id="nearResults"></div>
+</details>
+</main>
 </div>
 
 <script>
 "use strict";
 
-// GitHub 中现有的 CSV 文件名
-const CSV_FILE = "下载重新整理的 recipes.csv";
+// 保持你 GitHub 中的 CSV 文件名不变
+const CSV_FILE="下载重新整理的 recipes.csv";
 
-let recipes = [];
-let selected = new Set();
-let mealType = "正餐";
+let recipes=[];
+let selected=new Set();
+let mealType="正餐";
 
-// 常用调料默认都有，不参与匹配
-const seasoning = new Set([
-  "葱", "小葱", "大葱", "葱花",
-  "姜", "生姜", "蒜", "蒜末", "蒜泥",
-  "盐", "油", "糖", "白糖", "冰糖",
-  "酱油", "生抽", "老抽",
-  "醋", "陈醋", "蚝油", "料酒",
-  "香油", "胡椒粉", "淀粉",
-  "味精", "鸡精"
+// 常用调料默认已有
+const seasoning=new Set([
+"葱","小葱","大葱","葱花",
+"姜","生姜","蒜","蒜末","蒜泥",
+"盐","油","糖","白糖","冰糖",
+"酱油","生抽","老抽","醋","陈醋",
+"蚝油","料酒","香油","胡椒粉",
+"淀粉","味精","鸡精"
 ]);
 
-// 不显示、不参与匹配的食材
-const excludedIngredients = new Set([
-  "柿子",
-  "粗粉条"
+// 删除的食材：不显示，也不参与推荐
+const excludedIngredients=new Set([
+"柿子","粗粉条","米糕",
+"长青椒","长豆角"
 ]);
+
+// 合并食材：显示一个选项，匹配两种名称
+const aliases={
+"番茄":"西红柿",
+"西蓝花":"西兰花",
+"马铃薯":"土豆",
+"藕":"莲藕",
+"肉丝":"猪肉",
+"肉沫":"猪肉",
+"肉末":"猪肉",
+"鸡丁":"鸡肉",
+"牛肉丝":"牛肉",
+"牛肉丁":"牛肉",
+
+"大头菜":"包菜/大头菜",
+"包菜":"包菜/大头菜",
+
+"老豆腐":"豆腐/老豆腐",
+"豆腐":"豆腐/老豆腐",
+
+"夜开花":"西葫芦/夜开花",
+"西葫芦":"西葫芦/夜开花"
+};
+
+function normalize(s){
+s=String(s||"").trim();
+return aliases[s]||s;
+}
 
 // 食材分类
-const groups = {
+const groups={
+"🥬 蔬菜":[
+"白菜","娃娃菜","奶白菜",
+"包菜/大头菜","生菜","球生菜",
+"青菜","鸡毛菜","油麦菜",
+"菠菜","空心菜","绿叶菜",
+"韭菜","韭黄","茼蒿","芥兰",
+"西兰花","花菜",
+"胡萝卜","白萝卜","土豆",
+"西红柿","黄瓜","冬瓜","南瓜",
+"贝贝南瓜","地瓜",
+"莴笋","芹菜","青椒",
+"彩椒","红椒","辣椒",
+"洋葱","莲藕","山药","茄子",
+"豆芽","豆苗","毛豆","青豆",
+"豌豆","豆角","扁豆角",
+"豇豆角","四季豆","刀豆",
+"荷兰豆","甜豆",
+"西葫芦/夜开花","丝瓜",
+"芦笋","茭白","秋葵",
+"荔浦芋头","春笋","笋",
+"榨菜","雪菜","蚕豆",
+"玉米","小米辣","泡椒",
+"香菜","蒜薹","橄榄菜"
+],
 
-  "🥬 蔬菜": [
-    "白菜", "娃娃菜", "奶白菜",
-    "包菜", "生菜", "球生菜",
-    "青菜", "鸡毛菜", "油麦菜",
-    "菠菜", "空心菜", "绿叶菜",
-    "大头菜", "韭菜", "韭黄",
-    "茼蒿", "芥兰",
+"🥩 肉类":[
+"猪肉","五花肉","猪里脊",
+"排骨","牛肉","牛腩",
+"牛肋条","牛尾","牛肚",
+"牛肉丸","鸡肉","鸭腿肉",
+"羊肉","羊肉卷","肉卷",
+"猪肝","午餐肉","宝宝肠",
+"火腿肠","松仁小肚",
+"咸肉","腊肉"
+],
 
-    "西兰花", "花菜",
-    "胡萝卜", "白萝卜",
-    "土豆", "西红柿",
-    "黄瓜", "冬瓜", "南瓜",
-    "贝贝南瓜", "地瓜",
-    "莴笋", "芹菜",
+"🧈 豆制品":[
+"豆腐/老豆腐","豆腐丝",
+"豆干","香干","腐竹",
+"千页豆腐","玉子豆腐",
+"百叶","油豆腐","干豆腐",
+"豆皮","油面筋"
+],
 
-    "青椒", "长青椒",
-    "彩椒", "红椒", "辣椒",
-    "洋葱", "莲藕", "山药",
-    "茄子", "豆芽", "豆苗",
+"🍄 菌菇":[
+"木耳","香菇","蘑菇",
+"平菇","口蘑","杏鲍菇",
+"金针菇","蟹味菇",
+"白蘑菇","秀珍菇",
+"茶树菇","白玉菇",
+"海鲜菇"
+],
 
-    "毛豆", "青豆", "豌豆",
-    "豆角", "长豆角",
-    "扁豆角", "豇豆角",
-    "四季豆", "刀豆",
-    "荷兰豆", "甜豆",
+"🥚 蛋类海鲜":[
+"鸡蛋","鹌鹑蛋",
+"咸蛋黄","皮蛋",
+"虾","虾仁","虾皮",
+"鳕鱼","鱼肉","咸蛋"
+],
 
-    "西葫芦", "丝瓜", "夜开花",
-    "芦笋", "茭白", "秋葵",
-    "荔浦芋头", "春笋", "笋",
-    "榨菜", "雪菜", "蚕豆",
-    "玉米", "小米辣", "泡椒",
-    "香菜", "蒜薹", "橄榄菜"
-  ],
+"🍚 主食杂粮":[
+"米饭","大米","小米",
+"燕麦","面粉","面条",
+"挂面","面片","刀削面",
+"宽面条","乌冬面",
+"年糕","粉丝","粉条",
+"河粉","面包","春卷",
+"饺子皮","馄饨皮",
+"绿豆","豆丁","豆粒",
+"玉米粒","小麦","红薯"
+],
 
-  "🥩 肉类": [
-    "猪肉", "五花肉", "猪里脊",
-    "排骨", "牛肉", "牛腩",
-    "牛肋条", "牛尾", "牛肚",
-    "牛肉丸", "鸡肉", "鸭腿肉",
-    "羊肉", "羊肉卷", "肉卷",
-    "猪肝", "午餐肉", "宝宝肠",
-    "火腿肠", "松仁小肚",
-    "咸肉", "腊肉"
-  ],
-
-  "🧈 豆制品": [
-    "豆腐", "老豆腐", "豆腐丝",
-    "豆干", "香干", "腐竹",
-    "千页豆腐", "玉子豆腐",
-    "百叶", "油豆腐",
-    "干豆腐", "豆皮"
-  ],
-
-  "🍄 菌菇": [
-    "木耳", "香菇", "蘑菇",
-    "平菇", "口蘑", "杏鲍菇",
-    "金针菇", "蟹味菇",
-    "白蘑菇", "秀珍菇",
-    "茶树菇", "白玉菇",
-    "海鲜菇"
-  ],
-
-  "🥚 蛋类海鲜": [
-    "鸡蛋", "鹌鹑蛋",
-    "咸蛋黄", "皮蛋",
-    "虾", "虾仁", "虾皮",
-    "鳕鱼", "鱼肉", "咸蛋"
-  ],
-
-  "🍚 主食杂粮": [
-    "米饭", "大米", "小米",
-    "燕麦", "面粉", "面条",
-    "挂面", "面片", "刀削面",
-    "宽面条", "乌冬面",
-    "年糕", "粉丝", "粉条",
-    "河粉", "面包", "米糕",
-    "春卷", "饺子皮",
-    "馄饨皮", "油面筋",
-    "绿豆", "豆丁", "豆粒",
-    "玉米粒", "小麦", "红薯"
-  ],
-
-  "📦 其他": [
-    "苹果", "菠萝", "山楂",
-    "花生", "芝麻", "松仁",
-    "红枣", "枸杞", "核桃",
-    "椰子水", "黄豆酱",
-    "浓汤宝", "芝麻酱",
-    "番茄酱"
-  ]
+"📦 其他":[
+"苹果","菠萝","山楂",
+"花生","芝麻","松仁",
+"红枣","枸杞","核桃",
+"椰子水","黄豆酱",
+"浓汤宝","芝麻酱",
+"番茄酱"
+]
 };
 
-// 食材名称统一
-const aliases = {
-  "番茄": "西红柿",
-  "西蓝花": "西兰花",
-  "马铃薯": "土豆",
-  "藕": "莲藕",
-  "肉丝": "猪肉",
-  "肉沫": "猪肉",
-  "肉末": "猪肉",
-  "鸡丁": "鸡肉",
-  "牛肉丝": "牛肉",
-  "牛肉丁": "牛肉"
-};
+function parseCSV(text){
+text=text.replace(/^\uFEFF/,"");
+const rows=[];
+let row=[],field="",quoted=false;
 
-function normalize(s) {
-  s = String(s || "").trim();
-  return aliases[s] || s;
+for(let i=0;i<text.length;i++){
+const c=text[i];
+
+if(c==='"'){
+if(quoted&&text[i+1]==='"'){
+field+='"';
+i++;
+}else{
+quoted=!quoted;
+}
+}else if(c===","&&!quoted){
+row.push(field);
+field="";
+}else if((c==="\n"||c==="\r")&&!quoted){
+if(c==="\r"&&text[i+1]==="\n")i++;
+row.push(field);
+if(row.some(x=>x.trim()!==""))rows.push(row);
+row=[];
+field="";
+}else{
+field+=c;
+}
 }
 
-// 解析 CSV，支持带引号的字段
-function parseCSV(text) {
-  text = text.replace(/^\uFEFF/, "");
-
-  const rows = [];
-  let row = [];
-  let field = "";
-  let quoted = false;
-
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-
-    if (c === '"') {
-      if (quoted && text[i + 1] === '"') {
-        field += '"';
-        i++;
-      } else {
-        quoted = !quoted;
-      }
-    } else if (c === "," && !quoted) {
-      row.push(field);
-      field = "";
-    } else if (
-      (c === "\n" || c === "\r") && !quoted
-    ) {
-      if (
-        c === "\r" &&
-        text[i + 1] === "\n"
-      ) {
-        i++;
-      }
-
-      row.push(field);
-
-      if (row.some(x => x.trim() !== "")) {
-        rows.push(row);
-      }
-
-      row = [];
-      field = "";
-    } else {
-      field += c;
-    }
-  }
-
-  row.push(field);
-
-  if (row.some(x => x.trim() !== "")) {
-    rows.push(row);
-  }
-
-  return rows;
+row.push(field);
+if(row.some(x=>x.trim()!==""))rows.push(row);
+return rows;
 }
 
-// 根据分类表确定食材类别
-function categoryOf(item) {
-  for (const [group, items] of Object.entries(groups)) {
-    if (items.includes(item)) {
-      return group;
-    }
-  }
-
-  return "📦 其他";
+function categoryOf(item){
+for(const [group,items] of Object.entries(groups)){
+if(items.includes(item))return group;
+}
+return "📦 其他";
 }
 
-// 读取一道菜需要的食材
-function getIngredients(recipe) {
-  return [...new Set(
-    recipe.ingredients
-      .map(normalize)
-      .filter(x => x && !seasoning.has(x))
-  )];
+function getIngredients(recipe){
+return [...new Set(
+recipe.ingredients
+.map(normalize)
+.filter(x=>x&&!seasoning.has(x))
+)];
 }
 
-// 排除含指定食材的菜
-function isExcluded(recipe) {
-  return getIngredients(recipe).some(
-    x => excludedIngredients.has(x)
-  );
+function isExcluded(recipe){
+return recipe.ingredients.some(
+x=>excludedIngredients.has(String(x).trim())
+);
 }
 
-// 创建左侧食材分类
-function makeIngredientList() {
-  const all = new Set();
+function makeIngredientList(){
+const all=new Set();
 
-  recipes.forEach(recipe => {
-    if (isExcluded(recipe)) return;
+recipes.forEach(recipe=>{
+if(isExcluded(recipe))return;
 
-    getIngredients(recipe).forEach(item => {
-      if (!excludedIngredients.has(item)) {
-        all.add(item);
-      }
-    });
-  });
+getIngredients(recipe).forEach(item=>{
+if(!excludedIngredients.has(item)){
+all.add(item);
+}
+});
+});
 
-  const categorized = {};
+const categorized={};
 
-  all.forEach(item => {
-    const group = categoryOf(item);
+all.forEach(item=>{
+const group=categoryOf(item);
+if(!categorized[group])categorized[group]=[];
+categorized[group].push(item);
+});
 
-    if (!categorized[group]) {
-      categorized[group] = [];
-    }
+const container=document.getElementById("categories");
+container.replaceChildren();
 
-    categorized[group].push(item);
-  });
+const order=Object.keys(groups);
 
-  const container =
-    document.getElementById("categories");
+Object.keys(categorized)
+.sort((a,b)=>order.indexOf(a)-order.indexOf(b))
+.forEach((group,index)=>{
+const items=categorized[group];
 
-  container.replaceChildren();
+const details=document.createElement("details");
+details.className="category";
+details.open=index===0;
 
-  // 按分类表顺序排列
-  const order = Object.keys(groups);
+const summary=document.createElement("summary");
+summary.textContent=group;
+details.appendChild(summary);
 
-  Object.keys(categorized).sort(
-    (a, b) => order.indexOf(a) - order.indexOf(b)
-  ).forEach((group, index) => {
-    const items = categorized[group];
+const list=document.createElement("div");
+list.className="ingredients";
 
-    const details = document.createElement("details");
-    details.className = "category";
-    details.open = index === 0;
+items.sort((a,b)=>a.localeCompare(b,"zh-CN"));
 
-    const summary = document.createElement("summary");
-    summary.textContent = group;
-    details.appendChild(summary);
+items.forEach(item=>{
+const label=document.createElement("label");
+label.className="ingredient";
+label.dataset.name=item;
 
-    const list = document.createElement("div");
-    list.className = "ingredients";
+const checkbox=document.createElement("input");
+checkbox.type="checkbox";
+checkbox.value=item;
+checkbox.checked=selected.has(item);
 
-    items.sort(
-      (a, b) => a.localeCompare(b, "zh-CN")
-    );
+checkbox.addEventListener("change",()=>{
+if(checkbox.checked)selected.add(item);
+else selected.delete(item);
+render();
+});
 
-    items.forEach(item => {
-      const label = document.createElement("label");
-      label.className = "ingredient";
-      label.dataset.name = item;
+const span=document.createElement("span");
+span.textContent=item;
 
-      const checkbox = document.createElement("input");
-      checkbox.type = "checkbox";
-      checkbox.value = item;
-      checkbox.checked = selected.has(item);
+label.append(checkbox,span);
+list.appendChild(label);
+});
 
-      checkbox.addEventListener("change", () => {
-        if (checkbox.checked) {
-          selected.add(item);
-        } else {
-          selected.delete(item);
-        }
-
-        render();
-      });
-
-      const span = document.createElement("span");
-      span.textContent = item;
-
-      label.append(checkbox, span);
-      list.appendChild(label);
-    });
-
-    details.appendChild(list);
-    container.appendChild(details);
-  });
+details.appendChild(list);
+container.appendChild(details);
+});
 }
 
-// 早餐 / 正餐匹配
-function matchMeal(recipe) {
-  if (mealType === "早餐") {
-    return [
-      "早餐", "粥", "汤", "鸡蛋"
-    ].includes(recipe.type);
-  }
-
-  return [
-    "正餐", "汤", "粥"
-  ].includes(recipe.type);
+function matchMeal(recipe){
+if(mealType==="早餐"){
+return ["早餐","粥","汤","鸡蛋"].includes(recipe.type);
+}
+return ["正餐","汤","粥"].includes(recipe.type);
 }
 
-// 创建菜谱卡片
-function createCard(recipe, missing = []) {
-  const card = document.createElement("div");
-  card.className = "card";
+function createCard(recipe,missing=[]){
+const card=document.createElement("div");
+card.className="card";
 
-  const title = document.createElement("h3");
-  title.textContent = recipe.menu;
-  card.appendChild(title);
+const title=document.createElement("h3");
+title.textContent=recipe.menu;
+card.appendChild(title);
 
-  const tags = document.createElement("div");
-  tags.className = "tags";
+const tags=document.createElement("div");
+tags.className="tags";
 
-  getIngredients(recipe).forEach(item => {
-    const tag = document.createElement("span");
-    tag.className = "tag";
+getIngredients(recipe).forEach(item=>{
+const tag=document.createElement("span");
+tag.className="tag";
 
-    if (missing.includes(item)) {
-      tag.classList.add("missing");
-      tag.textContent = "缺：" + item;
-    } else {
-      tag.textContent = item;
-    }
-
-    tags.appendChild(tag);
-  });
-
-  card.appendChild(tags);
-
-  if (recipe.note) {
-    const note = document.createElement("div");
-    note.className = "note";
-    note.textContent = "备注：" + recipe.note;
-    card.appendChild(note);
-  }
-
-  return card;
+if(missing.includes(item)){
+tag.classList.add("missing");
+tag.textContent="缺："+item;
+}else{
+tag.textContent=item;
 }
 
-// 实时显示匹配结果
-function render() {
-  const results =
-    document.getElementById("results");
+tags.appendChild(tag);
+});
 
-  const nearResults =
-    document.getElementById("nearResults");
+card.appendChild(tags);
 
-  const count =
-    document.getElementById("count");
-
-  const nearTitle =
-    document.getElementById("nearTitle");
-
-  results.replaceChildren();
-  nearResults.replaceChildren();
-
-  const available = [];
-  const near = [];
-
-  recipes.forEach(recipe => {
-    if (!matchMeal(recipe)) return;
-
-    if (recipe.status === "不推荐") return;
-
-    if (isExcluded(recipe)) return;
-
-    const missing = getIngredients(recipe)
-      .filter(x => !selected.has(x));
-
-    if (missing.length === 0) {
-      available.push(recipe);
-    } else if (missing.length === 1) {
-      near.push({ recipe, missing });
-    }
-  });
-
-  count.textContent =
-    "🍽️ 可做的菜单（" +
-    available.length + "）";
-
-  if (available.length === 0) {
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent =
-      "请在左侧勾选现有食材。";
-    results.appendChild(empty);
-  }
-
-  available.forEach(recipe => {
-    results.appendChild(
-      createCard(recipe)
-    );
-  });
-
-  nearTitle.textContent =
-    "🛒 还差1种食材的菜（" +
-    near.length + "）";
-
-  near.forEach(item => {
-    nearResults.appendChild(
-      createCard(item.recipe, item.missing)
-    );
-  });
+if(recipe.note){
+const note=document.createElement("div");
+note.className="note";
+note.textContent="备注："+recipe.note;
+card.appendChild(note);
 }
 
-// 切换早餐 / 正餐
-function switchMeal(type) {
-  mealType = type;
+return card;
+}
 
-  document.getElementById("breakfast")
-    .classList.toggle(
-      "active", type === "早餐"
-    );
+function render(){
+const results=document.getElementById("results");
+const nearResults=document.getElementById("nearResults");
+const count=document.getElementById("count");
+const nearTitle=document.getElementById("nearTitle");
 
-  document.getElementById("regular")
-    .classList.toggle(
-      "active", type === "正餐"
-    );
+results.replaceChildren();
+nearResults.replaceChildren();
 
-  render();
+const available=[];
+const near=[];
+
+recipes.forEach(recipe=>{
+if(!matchMeal(recipe))return;
+if(recipe.status==="不推荐")return;
+if(isExcluded(recipe))return;
+
+const missing=getIngredients(recipe)
+.filter(x=>!selected.has(x));
+
+if(missing.length===0){
+available.push(recipe);
+}else if(missing.length===1){
+near.push({recipe,missing});
+}
+});
+
+count.textContent="🍽️ 可做的菜单（"+available.length+"）";
+
+if(!available.length){
+const empty=document.createElement("div");
+empty.className="empty";
+empty.textContent="请在左侧勾选现有食材。";
+results.appendChild(empty);
+}
+
+available.forEach(recipe=>{
+results.appendChild(createCard(recipe));
+});
+
+nearTitle.textContent=
+"🛒 还差1种食材的菜（"+near.length+"）";
+
+near.forEach(item=>{
+nearResults.appendChild(
+createCard(item.recipe,item.missing)
+);
+});
+}
+
+function switchMeal(type){
+mealType=type;
+
+document.getElementById("breakfast")
+.classList.toggle("active",type==="早餐");
+
+document.getElementById("regular")
+.classList.toggle("active",type==="正餐");
+
+render();
 }
 
 document.getElementById("breakfast")
-  .addEventListener("click", () => {
-    switchMeal("早餐");
-  });
+.addEventListener("click",()=>switchMeal("早餐"));
 
 document.getElementById("regular")
-  .addEventListener("click", () => {
-    switchMeal("正餐");
-  });
+.addEventListener("click",()=>switchMeal("正餐"));
 
-// 清空食材选择
 document.getElementById("clear")
-  .addEventListener("click", () => {
-    selected.clear();
+.addEventListener("click",()=>{
+selected.clear();
 
-    document.querySelectorAll(
-      '.ingredient input[type="checkbox"]'
-    ).forEach(x => {
-      x.checked = false;
-    });
+document.querySelectorAll(
+'.ingredient input[type="checkbox"]'
+).forEach(x=>x.checked=false);
 
-    render();
-  });
+render();
+});
 
-// 搜索食材
 document.getElementById("search")
-  .addEventListener("input", event => {
-    const keyword = event.target.value.trim();
+.addEventListener("input",event=>{
+const keyword=event.target.value.trim();
 
-    document.querySelectorAll(".ingredient")
-      .forEach(label => {
-        const match =
-          label.dataset.name.includes(keyword);
+document.querySelectorAll(".ingredient")
+.forEach(label=>{
+const match=label.dataset.name.includes(keyword);
+label.style.display=match?"flex":"none";
 
-        label.style.display =
-          match ? "flex" : "none";
+if(keyword&&match){
+label.closest("details").open=true;
+}
+});
+});
 
-        if (keyword && match) {
-          label.closest("details").open = true;
-        }
-      });
-  });
+async function loadRecipes(){
+try{
+const response=await fetch(
+encodeURI(CSV_FILE)+"?v="+Date.now(),
+{cache:"no-store"}
+);
 
-// 自动读取 CSV
-async function loadRecipes() {
-  try {
-    const response = await fetch(
-      encodeURI(CSV_FILE) + "?v=" + Date.now(),
-      { cache: "no-store" }
-    );
+if(!response.ok){
+throw new Error("HTTP "+response.status);
+}
 
-    if (!response.ok) {
-      throw new Error(
-        "HTTP " + response.status
-      );
-    }
+const text=await response.text();
+const rows=parseCSV(text);
 
-    const text = await response.text();
-    const rows = parseCSV(text);
+if(rows.length<2){
+throw new Error("菜谱文件为空");
+}
 
-    if (rows.length < 2) {
-      throw new Error("菜谱文件为空");
-    }
+const headers=rows[0].map(x=>x.trim());
+const index=name=>headers.indexOf(name);
 
-    const headers =
-      rows[0].map(x => x.trim());
+const mi=index("菜单");
+const ti=index("类型");
+const ii=index("必需食材");
+const ni=index("备注");
+const si=index("状态");
 
-    const index =
-      name => headers.indexOf(name);
+if(mi<0||ti<0||ii<0){
+throw new Error("CSV缺少必要列");
+}
 
-    const mi = index("菜单");
-    const ti = index("类型");
-    const ii = index("必需食材");
-    const ni = index("备注");
-    const si = index("状态");
+recipes=rows.slice(1)
+.filter(row=>row[mi]&&row[ii])
+.map(row=>({
+menu:row[mi].trim(),
+type:(row[ti]||"").trim(),
+ingredients:(row[ii]||"")
+.split(/[,，、]/)
+.map(x=>x.trim())
+.filter(Boolean),
+note:ni>=0?(row[ni]||"").trim():"",
+status:si>=0?(row[si]||"").trim():"推荐"
+}));
 
-    if (mi < 0 || ti < 0 || ii < 0) {
-      throw new Error(
-        "CSV缺少必要列"
-      );
-    }
+makeIngredientList();
+render();
 
-    recipes = rows.slice(1)
-      .filter(row => row[mi] && row[ii])
-      .map(row => ({
-        menu: row[mi].trim(),
+}catch(error){
+document.getElementById("count")
+.textContent="菜谱读取失败";
 
-        type: (row[ti] || "").trim(),
-
-        ingredients: (row[ii] || "")
-          .split(/[,，、]/)
-          .map(x => x.trim())
-          .filter(Boolean),
-
-        note: ni >= 0
-          ? (row[ni] || "").trim()
-          : "",
-
-        status: si >= 0
-          ? (row[si] || "").trim()
-          : "推荐"
-      }));
-
-    makeIngredientList();
-    render();
-
-  } catch (error) {
-    document.getElementById("count")
-      .textContent = "菜谱读取失败";
-
-    document.getElementById("results")
-      .textContent =
-      "请检查CSV文件名和位置：" +
-      error.message;
-  }
+document.getElementById("results")
+.textContent="请检查CSV文件名和位置："+error.message;
+}
 }
 
 loadRecipes();
-
 </script>
 </body>
 </html>
