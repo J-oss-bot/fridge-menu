@@ -7,7 +7,6 @@
 
 <style>
 *{box-sizing:border-box}
-
 body{
   margin:0;
   font-family:-apple-system,BlinkMacSystemFont,
@@ -15,72 +14,48 @@ body{
   color:#26352a;
   background:#f6f8f5;
 }
-
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
-
+button:disabled{opacity:.45;cursor:not-allowed}
 header{
   padding:12px;
   background:white;
   border-bottom:1px solid #e0e8df;
 }
-
-header h1{
-  font-size:20px;
-  margin:0;
-}
-
-header p{
-  font-size:12px;
-  color:#758276;
-  margin:5px 0 0;
-}
-
+header h1{font-size:20px;margin:0}
+header p{font-size:12px;color:#758276;margin:5px 0 0}
 .topbar{
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:8px;
-  margin-top:10px;
+  margin-top:8px;
 }
-
 .history-btn{
   border:1px solid #398a4c;
   color:#28713c;
   background:white;
-  padding:7px 10px;
+  padding:8px;
   border-radius:9px;
   font-size:12px;
 }
-
 .layout{
   display:grid;
   grid-template-columns:42% 58%;
   height:calc(100dvh - 105px);
   overflow:hidden;
 }
-
-.left,.right{
-  padding:9px;
-  overflow-y:auto;
-}
-
+.left,.right{padding:9px;overflow-y:auto}
 .left{
   background:#edf5ec;
   border-right:1px solid #dbe8d9;
 }
-
 .right{
   background:white;
   display:flex;
   flex-direction:column;
 }
-
-h2{
-  font-size:15px;
-  margin:8px 0 12px;
-}
-
+h2{font-size:15px;margin:8px 0 12px}
 .search{
   width:100%;
   padding:10px 7px;
@@ -89,25 +64,19 @@ h2{
   background:white;
   font-size:12px;
 }
-
 .category{
   margin-top:10px;
   border-radius:11px;
   background:white;
   overflow:hidden;
 }
-
 .category summary{
   padding:11px 8px;
   font-weight:bold;
   font-size:13px;
   cursor:pointer;
 }
-
-.ingredients{
-  padding:4px 8px 9px;
-}
-
+.ingredients{padding:4px 8px 9px}
 .ingredient{
   display:flex;
   gap:6px;
@@ -116,19 +85,16 @@ h2{
   font-size:12px;
   overflow-wrap:anywhere;
 }
-
 .ingredient input{
   accent-color:#398a4c;
   width:17px;
   height:17px;
   flex-shrink:0;
 }
-
 .ingredient.checked{
   color:#28713c;
   font-weight:600;
 }
-
 .clear{
   width:100%;
   margin-top:15px;
@@ -139,7 +105,6 @@ h2{
   color:#246a36;
   font-weight:bold;
 }
-
 .tabs{
   display:flex;
   gap:4px;
@@ -147,7 +112,6 @@ h2{
   border-radius:12px;
   padding:4px;
 }
-
 .tabs button{
   flex:1;
   padding:10px 3px;
@@ -156,25 +120,21 @@ h2{
   background:transparent;
   font-size:14px;
 }
-
 .tabs button.active{
   background:#398a4c;
   color:white;
   font-weight:bold;
 }
-
 .count{
   margin:15px 0 10px;
   font-size:14px;
   font-weight:bold;
 }
-
 .results-scroll{
   flex:1;
   min-height:0;
   overflow-y:auto;
 }
-
 .card{
   display:flex;
   gap:7px;
@@ -184,12 +144,10 @@ h2{
   margin-bottom:9px;
   background:white;
 }
-
 .card.selected{
   border-color:#398a4c;
   background:#f3faf2;
 }
-
 .dish-check{
   width:19px;
   height:19px;
@@ -197,25 +155,14 @@ h2{
   flex-shrink:0;
   margin-top:3px;
 }
-
-.card-body{
-  flex:1;
-  min-width:0;
-}
-
+.card-body{flex:1;min-width:0}
 .card h3{
   margin:0 0 8px;
   font-size:13px;
   line-height:1.6;
   overflow-wrap:anywhere;
 }
-
-.tags{
-  display:flex;
-  flex-wrap:wrap;
-  gap:5px;
-}
-
+.tags{display:flex;flex-wrap:wrap;gap:5px}
 .tag{
   background:#e8f3e5;
   color:#426c43;
@@ -223,45 +170,35 @@ h2{
   border-radius:20px;
   font-size:11px;
 }
-
-.missing{
-  background:#fff0da;
-  color:#a66a22;
-}
-
+.missing{background:#fff0da;color:#a66a22}
 .note{
   color:#888;
   font-size:11px;
   margin-top:8px;
   line-height:1.5;
 }
-
 .extra{
   background:#fff5e5;
   padding:11px;
   border-radius:12px;
   margin-top:18px;
 }
-
 .extra summary{
   font-size:13px;
   font-weight:bold;
   cursor:pointer;
 }
-
 .empty{
   font-size:12px;
   color:#829085;
   line-height:1.8;
   padding:12px 0;
 }
-
 .confirm-area{
   padding-top:9px;
   border-top:1px solid #e5ebe4;
   background:white;
 }
-
 .confirm-btn{
   width:100%;
   padding:13px 5px;
@@ -272,12 +209,9 @@ h2{
   font-size:13px;
   font-weight:bold;
 }
+.confirm-btn:disabled{background:#aebcaf}
 
-.confirm-btn:disabled{
-  background:#aebcaf;
-  cursor:not-allowed;
-}
-
+/* 弹窗 */
 .modal{
   position:fixed;
   inset:0;
@@ -288,9 +222,7 @@ h2{
   padding:10px;
   z-index:1000;
 }
-
 .modal.show{display:flex}
-
 .modal-box{
   width:100%;
   max-width:760px;
@@ -301,7 +233,6 @@ h2{
   flex-direction:column;
   overflow:hidden;
 }
-
 .modal-header{
   display:flex;
   align-items:center;
@@ -309,32 +240,23 @@ h2{
   padding:13px;
   border-bottom:1px solid #e5ebe4;
 }
-
-.modal-header h2{
-  margin:0;
-  font-size:19px;
-}
-
+.modal-header h2{margin:0;font-size:19px}
 .close-btn{
   border:0;
   background:transparent;
   font-size:25px;
-  padding:0 5px;
 }
-
 .modal-content{
   padding:10px;
   overflow-y:auto;
   flex:1;
 }
-
 .modal-footer{
   display:flex;
   gap:9px;
   padding:12px;
   border-top:1px solid #e5ebe4;
 }
-
 .modal-footer button{
   flex:1;
   padding:12px 6px;
@@ -342,54 +264,59 @@ h2{
   font-size:13px;
   font-weight:bold;
 }
-
 .back-btn{
   background:white;
   border:1px solid #398a4c;
   color:#28713c;
 }
-
 .save-btn{
   background:#398a4c;
   border:1px solid #398a4c;
   color:white;
 }
 
+/* 今日菜单 */
 .menu-table{
   width:100%;
   border-collapse:collapse;
   table-layout:fixed;
 }
-
 .menu-table th{
   background:#eaf4e8;
   color:#2b6339;
-  padding:9px 5px;
+  padding:8px 3px;
   font-size:12px;
   text-align:left;
 }
-
 .menu-table td{
-  padding:10px 5px;
+  padding:8px 3px;
   border-bottom:1px solid #e5ebe4;
   font-size:12px;
   line-height:1.5;
   vertical-align:top;
   overflow-wrap:anywhere;
 }
-
 .menu-table th:nth-child(1),
-.menu-table td:nth-child(1){width:15%}
-
+.menu-table td:nth-child(1){width:19%}
 .menu-table th:nth-child(2),
-.menu-table td:nth-child(2){width:33%}
-
+.menu-table td:nth-child(2){width:28%}
 .menu-table th:nth-child(3),
-.menu-table td:nth-child(3){width:32%}
-
+.menu-table td:nth-child(3){width:29%}
 .menu-table th:nth-child(4),
-.menu-table td:nth-child(4){width:20%}
+.menu-table td:nth-child(4){width:15%}
+.menu-table th:nth-child(5),
+.menu-table td:nth-child(5){width:9%}
 
+.type-select{
+  width:100%;
+  max-width:100%;
+  border:1px solid #a8c9aa;
+  border-radius:6px;
+  background:#f0f8ef;
+  color:#286e3b;
+  padding:5px 1px;
+  font-size:12px;
+}
 .type-badge{
   display:inline-block;
   background:#e8f3e5;
@@ -399,49 +326,55 @@ h2{
   font-size:11px;
   font-weight:bold;
 }
-
 .dish-name{font-weight:bold}
-
 .egg-inline{
   display:inline-flex;
   align-items:center;
   gap:3px;
   margin-top:4px;
   background:#fff3df;
-  padding:3px 5px;
+  padding:3px;
   border-radius:6px;
   font-size:11px;
 }
-
 .egg-number{
-  width:43px;
+  width:40px;
   padding:3px 1px;
   border:1px solid #d9c8a8;
   border-radius:5px;
   text-align:center;
   font-size:12px;
 }
-
+.order-controls{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.order-btn{
+  padding:4px 1px;
+  border:1px solid #b9d3b8;
+  border-radius:6px;
+  background:#edf7ec;
+  color:#28713c;
+  font-size:14px;
+}
 .history-entry{
   border:1px solid #e2e9e1;
   border-radius:11px;
   padding:12px;
   margin-bottom:10px;
 }
-
 .history-date{
   font-size:13px;
   font-weight:bold;
   color:#28713c;
   margin-bottom:8px;
 }
-
 .history-actions{
   display:flex;
   gap:8px;
   margin-top:10px;
 }
-
 .history-actions button{
   padding:7px 10px;
   border-radius:7px;
@@ -449,16 +382,16 @@ h2{
   border:1px solid #d4ded3;
   font-size:12px;
 }
-
 @media(max-width:400px){
   .layout{grid-template-columns:43% 57%}
   .left,.right{padding:7px}
   .card{padding:8px 6px}
   .card h3{font-size:12px}
   .dish-check{width:17px;height:17px}
-  .menu-table td{font-size:11px;padding:8px 3px}
-  .menu-table th{font-size:11px;padding:8px 3px}
-  .egg-number{width:38px}
+  .menu-table td{font-size:11px}
+  .menu-table th{font-size:11px}
+  .type-select{font-size:11px}
+  .egg-number{width:36px}
 }
 </style>
 </head>
@@ -511,6 +444,7 @@ h2{
   </main>
 </div>
 
+<!-- 今日菜单 -->
 <div class="modal" id="menuModal" role="dialog"
      aria-modal="true" aria-labelledby="menuTitle">
   <div class="modal-box">
@@ -531,6 +465,7 @@ h2{
   </div>
 </div>
 
+<!-- 历史菜单 -->
 <div class="modal" id="historyModal" role="dialog"
      aria-modal="true" aria-labelledby="historyTitle">
   <div class="modal-box">
@@ -550,15 +485,25 @@ h2{
 <script>
 "use strict";
 
+// 保留原CSV文件名
 const CSV_FILE = "下载重新整理的 recipes.csv";
+
+// 保留旧历史记录的存储位置
 const STORAGE_KEY = "fridge-menu-history-v1";
+
+const CATEGORIES = [
+  "早餐","鸡蛋","正餐","汤","粥"
+];
 
 let recipes = [];
 let selected = new Set();
 let selectedDishes = new Set();
 let mealType = "正餐";
-let eggQuantities = {};
 
+// 当前弹窗中的菜单，可修改类别和顺序
+let currentMenu = [];
+
+// 常用调料
 const seasoning = new Set([
   "葱","小葱","大葱","葱花",
   "姜","生姜","蒜","蒜末","蒜泥",
@@ -568,10 +513,13 @@ const seasoning = new Set([
   "淀粉","味精","鸡精"
 ]);
 
+// 排除食材
 const excludedIngredients = new Set([
-  "柿子","粗粉条","米糕","长青椒","长豆角"
+  "柿子","粗粉条","米糕",
+  "长青椒","长豆角"
 ]);
 
+// 食材合并
 const aliases = {
   "番茄":"西红柿",
   "西蓝花":"西兰花",
@@ -596,6 +544,7 @@ function normalize(s){
   return aliases[s]||s;
 }
 
+// 食材分类
 const groups = {
   "🥬 绿叶菜":[
     "白菜","娃娃菜","奶白菜","包菜/大头菜",
@@ -659,8 +608,10 @@ const groups = {
   ]
 };
 
+// 解析CSV
 function parseCSV(text){
   text=text.replace(/^\uFEFF/,"");
+
   const rows=[];
   let row=[],field="",quoted=false;
 
@@ -679,8 +630,13 @@ function parseCSV(text){
       field="";
     }else if((c==="\n"||c==="\r")&&!quoted){
       if(c==="\r"&&text[i+1]==="\n")i++;
+
       row.push(field);
-      if(row.some(x=>x.trim()!==""))rows.push(row);
+
+      if(row.some(x=>x.trim()!=="")){
+        rows.push(row);
+      }
+
       row=[];
       field="";
     }else{
@@ -689,7 +645,11 @@ function parseCSV(text){
   }
 
   row.push(field);
-  if(row.some(x=>x.trim()!==""))rows.push(row);
+
+  if(row.some(x=>x.trim()!=="")){
+    rows.push(row);
+  }
+
   return rows;
 }
 
@@ -714,11 +674,7 @@ function isExcluded(recipe){
   );
 }
 
-/*
- * 新增：分类内部自动排序
- * 已选食材排前面，未选排后面。
- * 不重建整个分类，避免折叠状态变化。
- */
+// 左侧已选食材自动置顶
 function sortIngredientList(list){
   const labels=Array.from(
     list.querySelectorAll(".ingredient")
@@ -741,6 +697,7 @@ function sortIngredientList(list){
     label.classList.toggle(
       "checked",selected.has(label.dataset.name)
     );
+
     list.appendChild(label);
   });
 }
@@ -756,6 +713,7 @@ function makeIngredientList(){
 
   recipes.forEach(recipe=>{
     if(isExcluded(recipe))return;
+
     getIngredients(recipe).forEach(item=>all.add(item));
   });
 
@@ -763,7 +721,11 @@ function makeIngredientList(){
 
   all.forEach(item=>{
     const group=categoryOf(item);
-    if(!categorized[group])categorized[group]=[];
+
+    if(!categorized[group]){
+      categorized[group]=[];
+    }
+
     categorized[group].push(item);
   });
 
@@ -803,10 +765,7 @@ function makeIngredientList(){
             selected.delete(item);
           }
 
-          // 勾选后立即排序所属分类
           sortIngredientList(list);
-
-          // 更新右侧菜谱
           render();
         });
 
@@ -820,18 +779,20 @@ function makeIngredientList(){
       details.appendChild(list);
       container.appendChild(details);
 
-      // 初始化时也按已选/未选排序
       sortIngredientList(list);
     });
 }
 
+// 早餐/正餐筛选
 function matchMeal(recipe){
   if(mealType==="早餐"){
     return ["早餐","粥","汤","鸡蛋"].includes(recipe.type);
   }
+
   return ["正餐","汤","粥"].includes(recipe.type);
 }
 
+// 菜谱卡片
 function createCard(recipe,missing=[],selectable=false){
   const card=document.createElement("div");
   card.className="card";
@@ -854,6 +815,7 @@ function createCard(recipe,missing=[],selectable=false){
         selectedDishes.delete(recipe.id);
         card.classList.remove("selected");
       }
+
       updateConfirmButton();
     });
 
@@ -905,6 +867,7 @@ function updateConfirmButton(){
   btn.disabled=count===0;
 }
 
+// 匹配菜谱
 function render(){
   const results=document.getElementById("results");
   const nearResults=document.getElementById("nearResults");
@@ -932,8 +895,8 @@ function render(){
     }
   });
 
-  // 保留早餐/正餐切换时的已选菜。
-  // 只有食材不足、被排除时才取消。
+  // 切换早餐/正餐不清空选中
+  // 仅食材不足时取消该菜
   [...selectedDishes].forEach(id=>{
     const recipe=recipes.find(r=>r.id===id);
 
@@ -1029,10 +992,22 @@ document.getElementById("search")
 function textElement(tag,text,className=""){
   const el=document.createElement(tag);
   el.textContent=text;
+
   if(className)el.className=className;
+
   return el;
 }
 
+// 数字校验
+function validEggCount(value){
+  const n=Number(value);
+
+  if(!Number.isFinite(n))return 1;
+
+  return Math.max(0,Math.min(99,Math.floor(n)));
+}
+
+// 生成横向菜单表格
 function buildMenuTable(items,editable=false){
   const table=document.createElement("table");
   table.className="menu-table";
@@ -1040,8 +1015,14 @@ function buildMenuTable(items,editable=false){
   const thead=document.createElement("thead");
   const headerRow=document.createElement("tr");
 
-  ["种类","菜名","食材","备注"].forEach(name=>{
-    headerRow.appendChild(textElement("th",name));
+  const headers=editable
+    ?["种类","菜名","食材","备注","排序"]
+    :["种类","菜名","食材","备注"];
+
+  headers.forEach(name=>{
+    headerRow.appendChild(
+      textElement("th",name)
+    );
   });
 
   thead.appendChild(headerRow);
@@ -1049,19 +1030,47 @@ function buildMenuTable(items,editable=false){
 
   const tbody=document.createElement("tbody");
 
-  items.forEach(item=>{
+  items.forEach((item,index)=>{
     const tr=document.createElement("tr");
 
+    // 类别
     const typeCell=document.createElement("td");
-    typeCell.appendChild(
-      textElement("span",item.type,"type-badge")
-    );
 
+    if(editable){
+      const select=document.createElement("select");
+      select.className="type-select";
+      select.setAttribute(
+        "aria-label","修改"+item.menu+"的类别"
+      );
+
+      CATEGORIES.forEach(type=>{
+        const option=document.createElement("option");
+        option.value=type;
+        option.textContent=type;
+        select.appendChild(option);
+      });
+
+      select.value=CATEGORIES.includes(item.type)
+        ?item.type:"正餐";
+
+      select.addEventListener("change",()=>{
+        item.type=select.value;
+      });
+
+      typeCell.appendChild(select);
+    }else{
+      typeCell.appendChild(
+        textElement("span",item.type,"type-badge")
+      );
+    }
+
+    // 菜名
     const nameCell=document.createElement("td");
     nameCell.appendChild(
       textElement("span",item.menu,"dish-name")
     );
 
+    // 食材
     const ingredientCell=document.createElement("td");
     const ingredients=item.ingredients||[];
 
@@ -1069,10 +1078,14 @@ function buildMenuTable(items,editable=false){
       document.createTextNode(ingredients.join("、"))
     );
 
+    // 鸡蛋数量
     if(ingredients.includes("鸡蛋")){
       const eggBox=document.createElement("div");
       eggBox.className="egg-inline";
-      eggBox.appendChild(textElement("span","🥚"));
+
+      eggBox.appendChild(
+        textElement("span","🥚")
+      );
 
       if(editable){
         const input=document.createElement("input");
@@ -1081,62 +1094,162 @@ function buildMenuTable(items,editable=false){
         input.max="99";
         input.step="1";
         input.className="egg-number";
-        input.value=eggQuantities[item.id]??1;
-        input.dataset.eggId=item.id;
+        input.value=item.eggs??1;
+        input.setAttribute(
+          "aria-label",item.menu+"使用鸡蛋数量"
+        );
+
+        input.addEventListener("input",()=>{
+          if(input.value==="")return;
+          item.eggs=validEggCount(input.value);
+        });
 
         input.addEventListener("change",()=>{
-          let n=Number(input.value);
-          if(!Number.isFinite(n))n=1;
-          n=Math.max(0,Math.min(99,Math.floor(n)));
-          input.value=n;
-          eggQuantities[item.id]=n;
+          item.eggs=validEggCount(input.value);
+          input.value=item.eggs;
         });
 
         eggBox.appendChild(input);
-        eggBox.appendChild(textElement("span","个"));
+        eggBox.appendChild(
+          textElement("span","个")
+        );
       }else{
         eggBox.appendChild(
-          textElement("span",(item.eggs??1)+"个")
+          textElement(
+            "span",
+            (item.eggs??1)+"个"
+          )
         );
       }
 
       ingredientCell.appendChild(eggBox);
     }
 
+    // 备注
     const noteCell=document.createElement("td");
     noteCell.textContent=item.note||"—";
 
     tr.append(
-      typeCell,nameCell,ingredientCell,noteCell
+      typeCell,
+      nameCell,
+      ingredientCell,
+      noteCell
     );
+
+    // 排序按钮
+    if(editable){
+      const orderCell=document.createElement("td");
+      const controls=document.createElement("div");
+      controls.className="order-controls";
+
+      const up=textElement("button","↑","order-btn");
+      up.type="button";
+      up.disabled=index===0;
+      up.setAttribute(
+        "aria-label","将"+item.menu+"上移"
+      );
+
+      const down=textElement("button","↓","order-btn");
+      down.type="button";
+      down.disabled=index===items.length-1;
+      down.setAttribute(
+        "aria-label","将"+item.menu+"下移"
+      );
+
+      up.addEventListener("click",()=>{
+        moveDish(index,-1);
+      });
+
+      down.addEventListener("click",()=>{
+        moveDish(index,1);
+      });
+
+      controls.append(up,down);
+      orderCell.appendChild(controls);
+      tr.appendChild(orderCell);
+    }
 
     tbody.appendChild(tr);
   });
 
   table.appendChild(tbody);
+
+  // 历史表格只有四列
+  if(!editable){
+    table.classList.add("history-table");
+  }
+
   return table;
 }
 
-function openMenu(){
-  if(selectedDishes.size===0)return;
+// 手动移动菜品
+function moveDish(index,direction){
+  const target=index+direction;
 
+  if(target<0||target>=currentMenu.length){
+    return;
+  }
+
+  // 先保存正在输入但尚未失焦的鸡蛋数量
+  document.querySelectorAll(
+    "#menuContent .egg-number"
+  ).forEach(input=>{
+    input.dispatchEvent(new Event("change"));
+  });
+
+  const temp=currentMenu[index];
+  currentMenu[index]=currentMenu[target];
+  currentMenu[target]=temp;
+
+  renderCurrentMenu();
+}
+
+// 重新显示当前菜单
+function renderCurrentMenu(){
   const content=document.getElementById("menuContent");
   content.replaceChildren();
 
-  const chosen=recipes
-    .filter(r=>selectedDishes.has(r.id))
-    .map(recipe=>({
-      id:recipe.id,
-      type:recipe.type,
-      menu:recipe.menu,
-      ingredients:getIngredients(recipe),
-      note:recipe.note
-    }));
-
   document.getElementById("menuTitle").textContent=
-    "📋 今日菜单（"+chosen.length+"道）";
+    "📋 今日菜单（"+currentMenu.length+"道）";
 
-  content.appendChild(buildMenuTable(chosen,true));
+  content.appendChild(
+    buildMenuTable(currentMenu,true)
+  );
+}
+
+// 点击确定
+function openMenu(){
+  if(selectedDishes.size===0)return;
+
+  // 只在首次打开时建立菜单
+  // 返回修改后重新确定，保留仍选中的菜的调整
+  const previous=new Map(
+    currentMenu.map(item=>[item.id,item])
+  );
+
+  const chosen=recipes.filter(
+    r=>selectedDishes.has(r.id)
+  );
+
+  currentMenu=chosen.map(recipe=>{
+    if(previous.has(recipe.id)){
+      return previous.get(recipe.id);
+    }
+
+    const ingredients=getIngredients(recipe);
+
+    return {
+      id:recipe.id,
+      type:CATEGORIES.includes(recipe.type)
+        ?recipe.type:"正餐",
+      menu:recipe.menu,
+      ingredients:ingredients,
+      note:recipe.note,
+      eggs:ingredients.includes("鸡蛋")?1:null
+    };
+  });
+
+  renderCurrentMenu();
 
   document.getElementById("menuModal")
     .classList.add("show");
@@ -1156,11 +1269,13 @@ document.getElementById("closeMenu")
 document.getElementById("backBtn")
   .addEventListener("click",closeMenu);
 
+// 历史记录
 function getHistory(){
   try{
     const data=JSON.parse(
       localStorage.getItem(STORAGE_KEY)||"[]"
     );
+
     return Array.isArray(data)?data:[];
   }catch(error){
     return [];
@@ -1169,45 +1284,29 @@ function getHistory(){
 
 function writeHistory(history){
   localStorage.setItem(
-    STORAGE_KEY,JSON.stringify(history)
+    STORAGE_KEY,
+    JSON.stringify(history)
   );
 }
 
+// 保存菜单
 function saveMenu(){
-  const chosen=recipes.filter(
-    r=>selectedDishes.has(r.id)
-  );
+  if(currentMenu.length===0)return;
 
-  if(chosen.length===0)return;
-
-  const items=chosen.map(recipe=>{
-    const ingredients=getIngredients(recipe);
-    const hasEgg=ingredients.includes("鸡蛋");
-    let eggCount=null;
-
-    if(hasEgg){
-      const input=document.querySelector(
-        '[data-egg-id="'+recipe.id+'"]'
-      );
-
-      let n=Number(input?input.value:1);
-      if(!Number.isFinite(n))n=1;
-
-      eggCount=Math.max(
-        0,Math.min(99,Math.floor(n))
-      );
-
-      eggQuantities[recipe.id]=eggCount;
-    }
-
-    return {
-      type:recipe.type,
-      menu:recipe.menu,
-      ingredients:ingredients,
-      note:recipe.note,
-      eggs:eggCount
-    };
+  // 确保最后输入的鸡蛋数量被保存
+  document.querySelectorAll(
+    "#menuContent .egg-number"
+  ).forEach(input=>{
+    input.dispatchEvent(new Event("change"));
   });
+
+  const items=currentMenu.map(item=>({
+    type:item.type,
+    menu:item.menu,
+    ingredients:[...item.ingredients],
+    note:item.note,
+    eggs:item.eggs
+  }));
 
   const now=new Date();
 
@@ -1237,6 +1336,7 @@ function saveMenu(){
 document.getElementById("saveBtn")
   .addEventListener("click",saveMenu);
 
+// 查看历史
 function showHistory(){
   const content=document.getElementById("historyContent");
   content.replaceChildren();
@@ -1245,7 +1345,9 @@ function showHistory(){
 
   if(history.length===0){
     content.appendChild(
-      textElement("p","还没有保存过菜单。","empty")
+      textElement(
+        "p","还没有保存过菜单。","empty"
+      )
     );
   }
 
@@ -1268,7 +1370,9 @@ function showHistory(){
 
     record.items.forEach(item=>{
       preview.appendChild(
-        textElement("div","• "+item.menu,"info-row")
+        textElement(
+          "div","• "+item.menu,"info-row"
+        )
       );
     });
 
@@ -1277,17 +1381,23 @@ function showHistory(){
     const actions=document.createElement("div");
     actions.className="history-actions";
 
-    const viewBtn=textElement("button","查看详情");
+    const viewBtn=textElement(
+      "button","查看详情"
+    );
     viewBtn.type="button";
 
-    const deleteBtn=textElement("button","删除记录");
+    const deleteBtn=textElement(
+      "button","删除记录"
+    );
     deleteBtn.type="button";
 
     viewBtn.addEventListener("click",()=>{
       preview.replaceChildren();
+
       preview.appendChild(
         buildMenuTable(record.items,false)
       );
+
       viewBtn.disabled=true;
     });
 
@@ -1331,6 +1441,7 @@ document.getElementById("closeHistory")
 document.getElementById("closeHistoryBottom")
   .addEventListener("click",closeHistory);
 
+// 弹窗外点击关闭
 ["menuModal","historyModal"].forEach(id=>{
   const modal=document.getElementById(id);
 
@@ -1348,6 +1459,7 @@ document.addEventListener("keydown",event=>{
   }
 });
 
+// 读取菜谱
 async function loadRecipes(){
   try{
     const response=await fetch(
@@ -1410,6 +1522,5 @@ async function loadRecipes(){
 
 loadRecipes();
 </script>
-
 </body>
 </html>
