@@ -73,7 +73,7 @@ h2{font-size:14px;margin:8px 0 12px}
 .menu-row.drop-after{border-bottom:3px solid #398a4c}
 .menu-info{min-width:0;overflow-wrap:anywhere}
 .menu-name{font-size:13px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
-.menu-note{font-size:11px;color:#888;line-height:1.4;margin-top:3px;overflow-wrap:anywhere}
+.inline-note{font-weight:400;color:#777;font-size:11px}
 .type-select{width:100%;min-width:0;border:1px solid #a8c9aa;border-radius:6px;background:#f0f8ef;color:#286e3b;padding:5px 1px;font-size:11px}
 .type-badge{display:inline-block;background:#e8f3e5;color:#28713c;padding:4px;border-radius:6px;font-size:11px}
 .drag-handle{display:flex;align-items:center;justify-content:center;width:34px;min-height:36px;border:0;border-radius:7px;background:#e8f3e5;color:#398a4c;font-size:22px;line-height:1;cursor:grab;touch-action:none;user-select:none}
@@ -97,8 +97,8 @@ h2{font-size:14px;margin:8px 0 12px}
 .source-tag.local{background:#fff3df;color:#9a641d}
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <h1>🥬 冰箱食材菜单</h1>
 <p>选择食材，自动显示所有能做的菜</p>
@@ -118,6 +118,7 @@ h2{font-size:14px;margin:8px 0 12px}
 <div id="categories"></div>
 <button class="clear" id="clear" type="button">清空选择</button>
 </aside>
+
 <main class="right">
 <input class="menu-search" id="menuSearch" type="search" placeholder="🔎 搜索菜单" aria-label="搜索全部菜单">
 <div class="tabs">
@@ -156,7 +157,7 @@ h2{font-size:14px;margin:8px 0 12px}
 <div class="modal-box">
 <div class="modal-header">
 <h2 id="historyTitle">历史菜单</h2>
-<button class="close-btn" data-close="historyModal" type="button" aria-label="关闭">×</button>
+<button class="close-btn" data-close="historyModal" type="button">×</button>
 </div>
 <div class="modal-content" id="historyContent"></div>
 <div class="modal-footer">
@@ -380,8 +381,6 @@ if(String(value).trim()==="")return 1;
 const n=Number(value);
 return Number.isFinite(n)?Math.max(0,Math.min(99,Math.floor(n))):1;
 }
-
-/* 鸡蛋数量用数字 */
 function eggText(n){
 return "鸡蛋 "+validEggCount(n)+" 个";
 }
@@ -575,11 +574,13 @@ sortIngredientList(list);
 applySearch();
 }
 
+/* 早餐、正餐不重复显示汤和粥 */
 function matchMeal(recipe){
 return mealType==="早餐"
-?["早餐","粥","汤","鸡蛋"].includes(recipe.type)
-:["正餐","汤","粥"].includes(recipe.type);
+?["早餐","鸡蛋","粥"].includes(recipe.type)
+:["正餐","汤"].includes(recipe.type);
 }
+
 function createCard(recipe,missing=[],selectable=false){
 const card=document.createElement("div");
 card.className="card";
@@ -692,7 +693,7 @@ render();
 });
 $("search").addEventListener("input",applySearch);
 
-/* 今日菜单：鸡蛋用汉字，数量用数字 */
+/* 今日菜单：备注跟在菜名后面 */
 function createMenuRow(item,index,editable){
 const row=document.createElement("div");
 row.className="menu-row"+(editable?"":" readonly");
@@ -718,14 +719,22 @@ typeCell.appendChild(textEl("span",item.type,"type-badge"));
 
 const info=document.createElement("div");
 info.className="menu-info";
-info.appendChild(textEl("div",item.menu,"menu-name"));
+
+const name=document.createElement("div");
+name.className="menu-name";
+name.appendChild(document.createTextNode(item.menu));
+
+if(item.note){
+name.appendChild(
+textEl("span","（"+item.note+"）","inline-note")
+);
+}
+info.appendChild(name);
 
 const ingredients=item.ingredients||[];
-
 if(ingredients.includes("鸡蛋")){
 const box=document.createElement("div");
 box.className="egg-inline";
-
 if(editable){
 box.appendChild(textEl("span","鸡蛋"));
 const input=document.createElement("input");
@@ -746,10 +755,6 @@ box.append(input,textEl("span","个"));
 box.appendChild(textEl("span",eggText(item.eggs??1)));
 }
 info.appendChild(box);
-}
-
-if(item.note){
-info.appendChild(textEl("div","备注："+item.note,"menu-note"));
 }
 row.append(typeCell,info);
 
