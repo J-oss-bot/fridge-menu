@@ -14,38 +14,50 @@ body{
   color:#26352a;
   background:#f6f8f5;
 }
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible{
+  outline:2px solid #398a4c;
+  outline-offset:2px;
+}
 header{
-  padding:12px;
+  padding:10px 12px;
   background:white;
   border-bottom:1px solid #e0e8df;
 }
 header h1{font-size:20px;margin:0}
-header p{font-size:12px;color:#758276;margin:5px 0 0}
-.topbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  margin-top:8px;
+header p{
+  font-size:12px;
+  color:#758276;
+  margin:5px 0 0;
 }
-.history-btn{
-  border:1px solid #398a4c;
+.toolbar{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.toolbar button{
+  padding:7px 9px;
+  border:1px solid #b9d3b8;
+  border-radius:8px;
+  background:#f0f8ef;
   color:#28713c;
-  background:white;
-  padding:8px;
-  border-radius:9px;
   font-size:12px;
 }
 .layout{
   display:grid;
   grid-template-columns:42% 58%;
-  height:calc(100dvh - 105px);
+  height:calc(100dvh - 140px);
+  min-height:250px;
   overflow:hidden;
 }
-.left,.right{padding:9px;overflow-y:auto}
+.left,.right{
+  padding:9px;
+  overflow-y:auto;
+}
 .left{
   background:#edf5ec;
   border-right:1px solid #dbe8d9;
@@ -197,19 +209,39 @@ h2{font-size:15px;margin:8px 0 12px}
 .confirm-area{
   padding-top:9px;
   border-top:1px solid #e5ebe4;
-  background:white;
 }
-.confirm-btn{
+.confirm-btn,.primary{
   width:100%;
-  padding:13px 5px;
+  padding:12px;
   background:#398a4c;
   color:white;
   border:0;
-  border-radius:11px;
-  font-size:13px;
+  border-radius:10px;
   font-weight:bold;
 }
 .confirm-btn:disabled{background:#aebcaf}
+.secondary{
+  padding:10px;
+  background:white;
+  color:#28713c;
+  border:1px solid #398a4c;
+  border-radius:9px;
+}
+.danger{
+  color:#b42318;
+  border:1px solid #efc2bd;
+  background:white;
+  border-radius:7px;
+  padding:6px;
+}
+.small-btn{
+  border:1px solid #b9d3b8;
+  background:#edf7ec;
+  color:#28713c;
+  padding:5px 8px;
+  border-radius:6px;
+  font-size:12px;
+}
 
 /* 弹窗 */
 .modal{
@@ -257,25 +289,9 @@ h2{font-size:15px;margin:8px 0 12px}
   padding:12px;
   border-top:1px solid #e5ebe4;
 }
-.modal-footer button{
-  flex:1;
-  padding:12px 6px;
-  border-radius:10px;
-  font-size:13px;
-  font-weight:bold;
-}
-.back-btn{
-  background:white;
-  border:1px solid #398a4c;
-  color:#28713c;
-}
-.save-btn{
-  background:#398a4c;
-  border:1px solid #398a4c;
-  color:white;
-}
+.modal-footer button{flex:1}
 
-/* 今日菜单 */
+/* 紧凑菜单 */
 .menu-table{
   width:100%;
   border-collapse:collapse;
@@ -306,10 +322,16 @@ h2{font-size:15px;margin:8px 0 12px}
 .menu-table td:nth-child(4){width:15%}
 .menu-table th:nth-child(5),
 .menu-table td:nth-child(5){width:9%}
-
+.menu-table:not(.editable) th:nth-child(1),
+.menu-table:not(.editable) td:nth-child(1){width:17%}
+.menu-table:not(.editable) th:nth-child(2),
+.menu-table:not(.editable) td:nth-child(2){width:32%}
+.menu-table:not(.editable) th:nth-child(3),
+.menu-table:not(.editable) td:nth-child(3){width:32%}
+.menu-table:not(.editable) th:nth-child(4),
+.menu-table:not(.editable) td:nth-child(4){width:19%}
 .type-select{
   width:100%;
-  max-width:100%;
   border:1px solid #a8c9aa;
   border-radius:6px;
   background:#f0f8ef;
@@ -324,7 +346,6 @@ h2{font-size:15px;margin:8px 0 12px}
   padding:3px 5px;
   border-radius:6px;
   font-size:11px;
-  font-weight:bold;
 }
 .dish-name{font-weight:bold}
 .egg-inline{
@@ -356,9 +377,8 @@ h2{font-size:15px;margin:8px 0 12px}
   border-radius:6px;
   background:#edf7ec;
   color:#28713c;
-  font-size:14px;
 }
-.history-entry{
+.history-entry,.custom-entry{
   border:1px solid #e2e9e1;
   border-radius:11px;
   padding:12px;
@@ -373,14 +393,55 @@ h2{font-size:15px;margin:8px 0 12px}
 .history-actions{
   display:flex;
   gap:8px;
+  flex-wrap:wrap;
   margin-top:10px;
 }
-.history-actions button{
-  padding:7px 10px;
-  border-radius:7px;
-  background:white;
-  border:1px solid #d4ded3;
+.info-row{
   font-size:12px;
+  line-height:1.6;
+  margin:5px 0;
+}
+.form-field{
+  display:block;
+  margin-bottom:13px;
+  font-size:13px;
+  font-weight:600;
+}
+.form-field input,
+.form-field select,
+.form-field textarea{
+  display:block;
+  width:100%;
+  margin-top:5px;
+  padding:10px;
+  border:1px solid #cbd8ca;
+  border-radius:9px;
+  background:white;
+  font-size:14px;
+}
+.form-field textarea{
+  min-height:75px;
+  resize:vertical;
+}
+.form-hint{
+  font-size:11px;
+  color:#758276;
+  line-height:1.5;
+  margin:5px 0;
+}
+.custom-tag{
+  display:inline-block;
+  background:#fff3df;
+  color:#9a641d;
+  border-radius:5px;
+  padding:2px 5px;
+  font-size:10px;
+  margin-left:5px;
+}
+.message{
+  color:#b42318;
+  font-size:12px;
+  min-height:18px;
 }
 @media(max-width:400px){
   .layout{grid-template-columns:43% 57%}
@@ -388,8 +449,7 @@ h2{font-size:15px;margin:8px 0 12px}
   .card{padding:8px 6px}
   .card h3{font-size:12px}
   .dish-check{width:17px;height:17px}
-  .menu-table td{font-size:11px}
-  .menu-table th{font-size:11px}
+  .menu-table td,.menu-table th{font-size:11px}
   .type-select{font-size:11px}
   .egg-number{width:36px}
 }
@@ -400,20 +460,25 @@ h2{font-size:15px;margin:8px 0 12px}
 
 <header>
   <h1>🥬 冰箱食材菜单</h1>
-  <div class="topbar">
-    <p>选择食材，找到能做的菜</p>
-    <button class="history-btn" id="historyBtn" type="button">
-      📋 历史菜单
-    </button>
+  <p>选择食材，自动显示所有能做的菜</p>
+
+  <div class="toolbar">
+    <button id="addBtn" type="button">＋ 添加菜品</button>
+    <button id="manageBtn" type="button">管理菜品</button>
+    <button id="historyBtn" type="button">历史菜单</button>
+    <button id="exportBtn" type="button">导出备份</button>
+    <button id="importBtn" type="button">导入恢复</button>
   </div>
 </header>
 
 <div class="layout">
+
   <aside class="left">
     <h2>🧺 冰箱现有食材</h2>
     <input class="search" id="search"
            type="search" placeholder="搜索食材">
     <div id="categories"></div>
+
     <button class="clear" id="clear" type="button">
       清空选择
     </button>
@@ -422,13 +487,15 @@ h2{font-size:15px;margin:8px 0 12px}
   <main class="right">
     <div class="tabs">
       <button id="breakfast" type="button">早餐</button>
-      <button id="regular" class="active" type="button">正餐</button>
+      <button id="regular" class="active"
+              type="button">正餐</button>
     </div>
 
     <div class="count" id="count">正在读取菜谱……</div>
 
     <div class="results-scroll">
       <div id="results"></div>
+
       <details class="extra">
         <summary id="nearTitle">还差1种食材的菜</summary>
         <div id="nearResults"></div>
@@ -445,63 +512,169 @@ h2{font-size:15px;margin:8px 0 12px}
 </div>
 
 <!-- 今日菜单 -->
-<div class="modal" id="menuModal" role="dialog"
-     aria-modal="true" aria-labelledby="menuTitle">
+<div class="modal" id="menuModal"
+     role="dialog" aria-modal="true"
+     aria-labelledby="menuTitle">
   <div class="modal-box">
     <div class="modal-header">
-      <h2 id="menuTitle">📋 今日菜单</h2>
-      <button class="close-btn" id="closeMenu"
+      <h2 id="menuTitle">今日菜单</h2>
+      <button class="close-btn" data-close="menuModal"
               type="button" aria-label="关闭">×</button>
     </div>
     <div class="modal-content" id="menuContent"></div>
     <div class="modal-footer">
-      <button class="back-btn" id="backBtn" type="button">
-        返回修改
-      </button>
-      <button class="save-btn" id="saveBtn" type="button">
-        保存菜单
-      </button>
+      <button class="secondary" id="backBtn"
+              type="button">返回修改</button>
+      <button class="primary" id="saveBtn"
+              type="button">保存菜单</button>
     </div>
   </div>
 </div>
 
 <!-- 历史菜单 -->
-<div class="modal" id="historyModal" role="dialog"
-     aria-modal="true" aria-labelledby="historyTitle">
+<div class="modal" id="historyModal"
+     role="dialog" aria-modal="true"
+     aria-labelledby="historyTitle">
   <div class="modal-box">
     <div class="modal-header">
-      <h2 id="historyTitle">📋 历史菜单</h2>
-      <button class="close-btn" id="closeHistory"
+      <h2 id="historyTitle">历史菜单</h2>
+      <button class="close-btn" data-close="historyModal"
               type="button" aria-label="关闭">×</button>
     </div>
     <div class="modal-content" id="historyContent"></div>
     <div class="modal-footer">
-      <button class="back-btn" id="closeHistoryBottom"
+      <button class="secondary" data-close="historyModal"
               type="button">关闭</button>
     </div>
   </div>
 </div>
 
+<!-- 添加/编辑菜品 -->
+<div class="modal" id="addModal"
+     role="dialog" aria-modal="true"
+     aria-labelledby="addTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="addTitle">添加菜品</h2>
+      <button class="close-btn" data-close="addModal"
+              type="button" aria-label="关闭">×</button>
+    </div>
+
+    <div class="modal-content">
+      <form id="recipeForm">
+
+        <label class="form-field">
+          菜单名称 *
+          <input id="newMenu" maxlength="200"
+                 placeholder="例如：西红柿炒鸡蛋➕豆腐"
+                 required>
+        </label>
+
+        <label class="form-field">
+          类别 *
+          <select id="newType">
+            <option>早餐</option>
+            <option>鸡蛋</option>
+            <option selected>正餐</option>
+            <option>汤</option>
+            <option>粥</option>
+          </select>
+        </label>
+
+        <label class="form-field">
+          必需食材 *
+          <textarea id="newIngredients"
+            placeholder="例如：西红柿、鸡蛋、豆腐"
+            required></textarea>
+        </label>
+
+        <p class="form-hint">
+          用逗号、顿号或「➕」分隔食材。
+          新食材也可以直接填写，会自动加入左侧食材列表。
+          常用调料不需要填写。
+        </p>
+
+        <label class="form-field">
+          备注（选填）
+          <textarea id="newNote"
+            placeholder="例如：少油、高压锅40分钟"></textarea>
+        </label>
+
+        <label class="form-field">
+          状态
+          <select id="newStatus">
+            <option value="推荐">推荐</option>
+            <option value="不推荐">不推荐</option>
+          </select>
+        </label>
+
+        <div id="formMessage" class="message"
+             aria-live="polite"></div>
+      </form>
+    </div>
+
+    <div class="modal-footer">
+      <button class="secondary" data-close="addModal"
+              type="button">取消</button>
+      <button class="primary" id="saveRecipeBtn"
+              type="button">保存菜品</button>
+    </div>
+  </div>
+</div>
+
+<!-- 管理本地菜品 -->
+<div class="modal" id="manageModal"
+     role="dialog" aria-modal="true"
+     aria-labelledby="manageTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="manageTitle">管理自定义菜品</h2>
+      <button class="close-btn" data-close="manageModal"
+              type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-content" id="manageContent"></div>
+    <div class="modal-footer">
+      <button class="secondary" data-close="manageModal"
+              type="button">关闭</button>
+    </div>
+  </div>
+</div>
+
+<input id="backupFile" type="file"
+       accept=".json,application/json" hidden>
+
 <script>
 "use strict";
 
-// 保留原CSV文件名
+// 原始菜谱CSV，不需要修改
 const CSV_FILE = "下载重新整理的 recipes.csv";
 
-// 保留旧历史记录的存储位置
-const STORAGE_KEY = "fridge-menu-history-v1";
+// 保持原有历史菜单存储位置
+const HISTORY_KEY = "fridge-menu-history-v1";
 
-const CATEGORIES = [
-  "早餐","鸡蛋","正餐","汤","粥"
+// 新增菜品存储位置
+const CUSTOM_KEY = "fridge-menu-custom-v1";
+
+const CATEGORIES = ["早餐","鸡蛋","正餐","汤","粥"];
+
+// 每次打开自动勾选
+const DEFAULT_INGREDIENTS = [
+  "面粉","鸡蛋","面条","挂面",
+  "黄瓜","西红柿","胡萝卜",
+  "土豆","刀削面","粉丝",
+  "豆腐/老豆腐"
 ];
 
+let csvRecipes = [];
+let customRecipes = [];
 let recipes = [];
-let selected = new Set();
-let selectedDishes = new Set();
-let mealType = "正餐";
 
-// 当前弹窗中的菜单，可修改类别和顺序
+let selected = new Set(DEFAULT_INGREDIENTS);
+let selectedDishes = new Set();
+
+let mealType = "正餐";
 let currentMenu = [];
+let editingId = null;
 
 // 常用调料
 const seasoning = new Set([
@@ -513,13 +686,13 @@ const seasoning = new Set([
   "淀粉","味精","鸡精"
 ]);
 
-// 排除食材
+// 不显示、不参与匹配的食材
 const excludedIngredients = new Set([
   "柿子","粗粉条","米糕",
   "长青椒","长豆角"
 ]);
 
-// 食材合并
+// 合并名称
 const aliases = {
   "番茄":"西红柿",
   "西蓝花":"西兰花",
@@ -531,17 +704,20 @@ const aliases = {
   "鸡丁":"鸡肉",
   "牛肉丝":"牛肉",
   "牛肉丁":"牛肉",
+
   "包菜":"包菜/大头菜",
   "大头菜":"包菜/大头菜",
+
   "豆腐":"豆腐/老豆腐",
   "老豆腐":"豆腐/老豆腐",
+
   "西葫芦":"西葫芦/夜开花",
   "夜开花":"西葫芦/夜开花"
 };
 
 function normalize(s){
-  s=String(s||"").trim();
-  return aliases[s]||s;
+  s = String(s || "").trim();
+  return aliases[s] || s;
 }
 
 // 食材分类
@@ -608,55 +784,180 @@ const groups = {
   ]
 };
 
-// 解析CSV
-function parseCSV(text){
-  text=text.replace(/^\uFEFF/,"");
+// ---------- 通用工具 ----------
 
-  const rows=[];
-  let row=[],field="",quoted=false;
+function $(id){
+  return document.getElementById(id);
+}
+
+function textEl(tag,text,className=""){
+  const el = document.createElement(tag);
+  el.textContent = text;
+
+  if(className) el.className = className;
+
+  return el;
+}
+
+function openModal(id){
+  $(id).classList.add("show");
+}
+
+function closeModal(id){
+  $(id).classList.remove("show");
+}
+
+function readJSON(key,fallback){
+  try{
+    const value = JSON.parse(
+      localStorage.getItem(key) || "null"
+    );
+    return Array.isArray(value) ? value : fallback;
+  }catch(error){
+    return fallback;
+  }
+}
+
+function writeJSON(key,value){
+  localStorage.setItem(key,JSON.stringify(value));
+}
+
+function dateToday(){
+  const now = new Date();
+
+  return now.getFullYear() + "-" +
+    String(now.getMonth()+1).padStart(2,"0") + "-" +
+    String(now.getDate()).padStart(2,"0");
+}
+
+function makeId(){
+  if(window.crypto && crypto.randomUUID){
+    return crypto.randomUUID();
+  }
+
+  return Date.now().toString(36) +
+    Math.random().toString(36).slice(2);
+}
+
+function parseIngredients(text){
+  return [...new Set(
+    String(text || "")
+      .split(/[,，、➕+]/)
+      .map(normalize)
+      .filter(Boolean)
+      .filter(x=>!seasoning.has(x))
+  )];
+}
+
+function validEggCount(value){
+  if(String(value).trim()==="") return 1;
+
+  const n = Number(value);
+
+  if(!Number.isFinite(n)) return 1;
+
+  return Math.max(0,Math.min(99,Math.floor(n)));
+}
+
+// ---------- CSV读取 ----------
+
+function parseCSV(text){
+  text = text.replace(/^\uFEFF/,"");
+
+  const rows = [];
+  let row = [],field = "",quoted = false;
 
   for(let i=0;i<text.length;i++){
-    const c=text[i];
+    const c = text[i];
 
-    if(c==='"'){
-      if(quoted&&text[i+1]==='"'){
-        field+='"';
+    if(c === '"'){
+      if(quoted && text[i+1] === '"'){
+        field += '"';
         i++;
       }else{
-        quoted=!quoted;
+        quoted = !quoted;
       }
-    }else if(c===","&&!quoted){
+    }else if(c === "," && !quoted){
       row.push(field);
-      field="";
-    }else if((c==="\n"||c==="\r")&&!quoted){
-      if(c==="\r"&&text[i+1]==="\n")i++;
+      field = "";
+    }else if((c === "\n" || c === "\r") && !quoted){
+      if(c === "\r" && text[i+1] === "\n") i++;
 
       row.push(field);
 
-      if(row.some(x=>x.trim()!=="")){
+      if(row.some(x=>x.trim() !== "")){
         rows.push(row);
       }
 
-      row=[];
-      field="";
+      row = [];
+      field = "";
     }else{
-      field+=c;
+      field += c;
     }
   }
 
   row.push(field);
 
-  if(row.some(x=>x.trim()!=="")){
+  if(row.some(x=>x.trim() !== "")){
     rows.push(row);
   }
 
   return rows;
 }
 
+async function loadCSV(){
+  const response = await fetch(
+    encodeURI(CSV_FILE) + "?v=" + Date.now(),
+    {cache:"no-store"}
+  );
+
+  if(!response.ok){
+    throw new Error("HTTP " + response.status);
+  }
+
+  const rows = parseCSV(await response.text());
+
+  if(rows.length < 2){
+    throw new Error("菜谱文件为空");
+  }
+
+  const headers = rows[0].map(x=>x.trim());
+  const idx = name=>headers.indexOf(name);
+
+  const mi = idx("菜单");
+  const ti = idx("类型");
+  const ii = idx("必需食材");
+  const ni = idx("备注");
+  const si = idx("状态");
+
+  if(mi<0 || ti<0 || ii<0){
+    throw new Error("CSV缺少必要列");
+  }
+
+  csvRecipes = rows.slice(1)
+    .filter(row=>row[mi] && row[ii])
+    .map((row,index)=>({
+      id:"csv-" + index,
+      menu:row[mi].trim(),
+      type:(row[ti] || "").trim(),
+      ingredients:parseIngredients(row[ii]),
+      note:ni>=0 ? (row[ni] || "").trim() : "",
+      status:si>=0 ? (row[si] || "").trim() : "推荐",
+      custom:false
+    }));
+}
+
+function rebuildRecipes(){
+  recipes = [...csvRecipes,...customRecipes];
+}
+
+// ---------- 食材分类 ----------
+
 function categoryOf(item){
   for(const [group,items] of Object.entries(groups)){
-    if(items.includes(item))return group;
+    if(items.includes(item)) return group;
   }
+
   return "📦 其他";
 }
 
@@ -664,7 +965,7 @@ function getIngredients(recipe){
   return [...new Set(
     recipe.ingredients
       .map(normalize)
-      .filter(x=>x&&!seasoning.has(x))
+      .filter(x=>x && !seasoning.has(x))
   )];
 }
 
@@ -674,18 +975,17 @@ function isExcluded(recipe){
   );
 }
 
-// 左侧已选食材自动置顶
 function sortIngredientList(list){
-  const labels=Array.from(
+  const labels = Array.from(
     list.querySelectorAll(".ingredient")
   );
 
   labels.sort((a,b)=>{
-    const aSelected=selected.has(a.dataset.name);
-    const bSelected=selected.has(b.dataset.name);
+    const aSelected = selected.has(a.dataset.name);
+    const bSelected = selected.has(b.dataset.name);
 
-    if(aSelected!==bSelected){
-      return aSelected?-1:1;
+    if(aSelected !== bSelected){
+      return aSelected ? -1 : 1;
     }
 
     return a.dataset.name.localeCompare(
@@ -697,7 +997,6 @@ function sortIngredientList(list){
     label.classList.toggle(
       "checked",selected.has(label.dataset.name)
     );
-
     list.appendChild(label);
   });
 }
@@ -707,56 +1006,81 @@ function sortAllIngredientLists(){
     .forEach(sortIngredientList);
 }
 
-// 创建食材列表
+function applySearch(){
+  const keyword = $("search").value.trim();
+
+  document.querySelectorAll(".ingredient")
+    .forEach(label=>{
+      const match = label.dataset.name.includes(keyword);
+      label.style.display = match ? "flex" : "none";
+
+      if(keyword && match){
+        label.closest("details").open = true;
+      }
+    });
+}
+
 function makeIngredientList(){
-  const all=new Set();
+  const openGroups = new Map();
+
+  document.querySelectorAll("#categories details")
+    .forEach(d=>{
+      openGroups.set(
+        d.querySelector("summary").textContent,
+        d.open
+      );
+    });
+
+  const all = new Set(DEFAULT_INGREDIENTS);
 
   recipes.forEach(recipe=>{
-    if(isExcluded(recipe))return;
+    if(isExcluded(recipe)) return;
 
     getIngredients(recipe).forEach(item=>all.add(item));
   });
 
-  const categorized={};
+  const categorized = {};
 
   all.forEach(item=>{
-    const group=categoryOf(item);
+    const group = categoryOf(item);
 
     if(!categorized[group]){
-      categorized[group]=[];
+      categorized[group] = [];
     }
 
     categorized[group].push(item);
   });
 
-  const container=document.getElementById("categories");
+  const container = $("categories");
   container.replaceChildren();
 
-  const order=Object.keys(groups);
+  const order = Object.keys(groups);
 
   Object.keys(categorized)
     .sort((a,b)=>order.indexOf(a)-order.indexOf(b))
     .forEach((group,index)=>{
-      const details=document.createElement("details");
-      details.className="category";
-      details.open=index===0;
+      const details = document.createElement("details");
+      details.className = "category";
+      details.open = openGroups.has(group)
+        ? openGroups.get(group)
+        : index===0;
 
-      const summary=document.createElement("summary");
-      summary.textContent=group;
+      const summary = document.createElement("summary");
+      summary.textContent = group;
       details.appendChild(summary);
 
-      const list=document.createElement("div");
-      list.className="ingredients";
+      const list = document.createElement("div");
+      list.className = "ingredients";
 
       categorized[group].forEach(item=>{
-        const label=document.createElement("label");
-        label.className="ingredient";
-        label.dataset.name=item;
+        const label = document.createElement("label");
+        label.className = "ingredient";
+        label.dataset.name = item;
 
-        const checkbox=document.createElement("input");
-        checkbox.type="checkbox";
-        checkbox.value=item;
-        checkbox.checked=selected.has(item);
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = item;
+        checkbox.checked = selected.has(item);
 
         checkbox.addEventListener("change",()=>{
           if(checkbox.checked){
@@ -769,10 +1093,11 @@ function makeIngredientList(){
           render();
         });
 
-        const span=document.createElement("span");
-        span.textContent=item;
+        label.append(
+          checkbox,
+          textEl("span",item)
+        );
 
-        label.append(checkbox,span);
         list.appendChild(label);
       });
 
@@ -781,27 +1106,29 @@ function makeIngredientList(){
 
       sortIngredientList(list);
     });
+
+  applySearch();
 }
 
-// 早餐/正餐筛选
+// ---------- 菜谱匹配 ----------
+
 function matchMeal(recipe){
-  if(mealType==="早餐"){
+  if(mealType === "早餐"){
     return ["早餐","粥","汤","鸡蛋"].includes(recipe.type);
   }
 
   return ["正餐","汤","粥"].includes(recipe.type);
 }
 
-// 菜谱卡片
 function createCard(recipe,missing=[],selectable=false){
-  const card=document.createElement("div");
-  card.className="card";
+  const card = document.createElement("div");
+  card.className = "card";
 
   if(selectable){
-    const checkbox=document.createElement("input");
-    checkbox.type="checkbox";
-    checkbox.className="dish-check";
-    checkbox.checked=selectedDishes.has(recipe.id);
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "dish-check";
+    checkbox.checked = selectedDishes.has(recipe.id);
 
     if(checkbox.checked){
       card.classList.add("selected");
@@ -822,25 +1149,31 @@ function createCard(recipe,missing=[],selectable=false){
     card.appendChild(checkbox);
   }
 
-  const body=document.createElement("div");
-  body.className="card-body";
+  const body = document.createElement("div");
+  body.className = "card-body";
 
-  const title=document.createElement("h3");
-  title.textContent=recipe.menu;
+  const title = document.createElement("h3");
+  title.textContent = recipe.menu;
   body.appendChild(title);
 
-  const tags=document.createElement("div");
-  tags.className="tags";
+  if(recipe.custom){
+    body.appendChild(
+      textEl("span","自定义","custom-tag")
+    );
+  }
+
+  const tags = document.createElement("div");
+  tags.className = "tags";
 
   getIngredients(recipe).forEach(item=>{
-    const tag=document.createElement("span");
-    tag.className="tag";
+    const tag = document.createElement("span");
+    tag.className = "tag";
 
     if(missing.includes(item)){
       tag.classList.add("missing");
-      tag.textContent="缺："+item;
+      tag.textContent = "缺：" + item;
     }else{
-      tag.textContent=item;
+      tag.textContent = item;
     }
 
     tags.appendChild(tag);
@@ -849,10 +1182,9 @@ function createCard(recipe,missing=[],selectable=false){
   body.appendChild(tags);
 
   if(recipe.note){
-    const note=document.createElement("div");
-    note.className="note";
-    note.textContent="备注："+recipe.note;
-    body.appendChild(note);
+    body.appendChild(
+      textEl("div","备注：" + recipe.note,"note")
+    );
   }
 
   card.appendChild(body);
@@ -860,32 +1192,30 @@ function createCard(recipe,missing=[],selectable=false){
 }
 
 function updateConfirmButton(){
-  const btn=document.getElementById("confirmBtn");
-  const count=selectedDishes.size;
+  const count = selectedDishes.size;
 
-  btn.textContent="✅ 确定（已选"+count+"道）";
-  btn.disabled=count===0;
+  $("confirmBtn").textContent =
+    "✅ 确定（已选" + count + "道）";
+
+  $("confirmBtn").disabled = count===0;
 }
 
-// 匹配菜谱
 function render(){
-  const results=document.getElementById("results");
-  const nearResults=document.getElementById("nearResults");
-  const count=document.getElementById("count");
-  const nearTitle=document.getElementById("nearTitle");
+  const results = $("results");
+  const nearResults = $("nearResults");
 
   results.replaceChildren();
   nearResults.replaceChildren();
 
-  const available=[];
-  const near=[];
+  const available = [];
+  const near = [];
 
   recipes.forEach(recipe=>{
-    if(!matchMeal(recipe))return;
-    if(recipe.status==="不推荐")return;
-    if(isExcluded(recipe))return;
+    if(!matchMeal(recipe)) return;
+    if(recipe.status==="不推荐") return;
+    if(isExcluded(recipe)) return;
 
-    const missing=getIngredients(recipe)
+    const missing = getIngredients(recipe)
       .filter(x=>!selected.has(x));
 
     if(missing.length===0){
@@ -895,19 +1225,19 @@ function render(){
     }
   });
 
-  // 切换早餐/正餐不清空选中
-  // 仅食材不足时取消该菜
+  // 保留跨早餐/正餐选择
+  // 仅食材不足或菜品已删除时取消
   [...selectedDishes].forEach(id=>{
-    const recipe=recipes.find(r=>r.id===id);
+    const recipe = recipes.find(r=>r.id===id);
 
-    if(!recipe||
-       isExcluded(recipe)||
-       recipe.status==="不推荐"){
+    if(!recipe ||
+       recipe.status==="不推荐" ||
+       isExcluded(recipe)){
       selectedDishes.delete(id);
       return;
     }
 
-    const missing=getIngredients(recipe)
+    const missing = getIngredients(recipe)
       .filter(x=>!selected.has(x));
 
     if(missing.length>0){
@@ -915,14 +1245,13 @@ function render(){
     }
   });
 
-  count.textContent=
-    "🍽️ 可做的菜单（"+available.length+"）";
+  $("count").textContent =
+    "🍽️ 可做的菜单（" + available.length + "）";
 
   if(!available.length){
-    const empty=document.createElement("div");
-    empty.className="empty";
-    empty.textContent="请在左侧勾选现有食材。";
-    results.appendChild(empty);
+    results.appendChild(
+      textEl("div","请在左侧勾选现有食材。","empty")
+    );
   }
 
   available.forEach(recipe=>{
@@ -931,8 +1260,8 @@ function render(){
     );
   });
 
-  nearTitle.textContent=
-    "🛒 还差1种食材的菜（"+near.length+"）";
+  $("nearTitle").textContent =
+    "🛒 还差1种食材的菜（" + near.length + "）";
 
   near.forEach(item=>{
     nearResults.appendChild(
@@ -944,225 +1273,170 @@ function render(){
 }
 
 function switchMeal(type){
-  mealType=type;
+  mealType = type;
 
-  document.getElementById("breakfast")
-    .classList.toggle("active",type==="早餐");
+  $("breakfast").classList.toggle(
+    "active",type==="早餐"
+  );
 
-  document.getElementById("regular")
-    .classList.toggle("active",type==="正餐");
+  $("regular").classList.toggle(
+    "active",type==="正餐"
+  );
 
   render();
 }
 
-document.getElementById("breakfast")
-  .addEventListener("click",()=>switchMeal("早餐"));
+$("breakfast").addEventListener(
+  "click",()=>switchMeal("早餐")
+);
 
-document.getElementById("regular")
-  .addEventListener("click",()=>switchMeal("正餐"));
+$("regular").addEventListener(
+  "click",()=>switchMeal("正餐")
+);
 
-document.getElementById("clear")
-  .addEventListener("click",()=>{
-    selected.clear();
-    selectedDishes.clear();
+$("clear").addEventListener("click",()=>{
+  selected.clear();
+  selectedDishes.clear();
 
-    document.querySelectorAll(
-      '.ingredient input[type="checkbox"]'
-    ).forEach(x=>x.checked=false);
+  document.querySelectorAll(
+    '.ingredient input[type="checkbox"]'
+  ).forEach(x=>x.checked=false);
 
-    sortAllIngredientLists();
-    render();
-  });
+  sortAllIngredientLists();
+  render();
+});
 
-document.getElementById("search")
-  .addEventListener("input",event=>{
-    const keyword=event.target.value.trim();
+$("search").addEventListener("input",applySearch);
 
-    document.querySelectorAll(".ingredient")
-      .forEach(label=>{
-        const match=label.dataset.name.includes(keyword);
-        label.style.display=match?"flex":"none";
+// ---------- 确定菜单 ----------
 
-        if(keyword&&match){
-          label.closest("details").open=true;
-        }
-      });
-  });
-
-function textElement(tag,text,className=""){
-  const el=document.createElement(tag);
-  el.textContent=text;
-
-  if(className)el.className=className;
-
-  return el;
-}
-
-// 数字校验
-function validEggCount(value){
-  const n=Number(value);
-
-  if(!Number.isFinite(n))return 1;
-
-  return Math.max(0,Math.min(99,Math.floor(n)));
-}
-
-// 生成横向菜单表格
 function buildMenuTable(items,editable=false){
-  const table=document.createElement("table");
-  table.className="menu-table";
+  const table = document.createElement("table");
+  table.className = "menu-table";
 
-  const thead=document.createElement("thead");
-  const headerRow=document.createElement("tr");
+  if(editable){
+    table.classList.add("editable");
+  }
 
-  const headers=editable
-    ?["种类","菜名","食材","备注","排序"]
-    :["种类","菜名","食材","备注"];
+  const thead = document.createElement("thead");
+  const hr = document.createElement("tr");
+
+  const headers = editable
+    ? ["种类","菜名","食材","备注","排序"]
+    : ["种类","菜名","食材","备注"];
 
   headers.forEach(name=>{
-    headerRow.appendChild(
-      textElement("th",name)
-    );
+    hr.appendChild(textEl("th",name));
   });
 
-  thead.appendChild(headerRow);
+  thead.appendChild(hr);
   table.appendChild(thead);
 
-  const tbody=document.createElement("tbody");
+  const tbody = document.createElement("tbody");
 
   items.forEach((item,index)=>{
-    const tr=document.createElement("tr");
+    const tr = document.createElement("tr");
 
-    // 类别
-    const typeCell=document.createElement("td");
+    const typeCell = document.createElement("td");
 
     if(editable){
-      const select=document.createElement("select");
-      select.className="type-select";
+      const select = document.createElement("select");
+      select.className = "type-select";
       select.setAttribute(
-        "aria-label","修改"+item.menu+"的类别"
+        "aria-label","修改" + item.menu + "的类别"
       );
 
       CATEGORIES.forEach(type=>{
-        const option=document.createElement("option");
-        option.value=type;
-        option.textContent=type;
+        const option = document.createElement("option");
+        option.value = type;
+        option.textContent = type;
         select.appendChild(option);
       });
 
-      select.value=CATEGORIES.includes(item.type)
-        ?item.type:"正餐";
+      select.value = CATEGORIES.includes(item.type)
+        ? item.type : "正餐";
 
       select.addEventListener("change",()=>{
-        item.type=select.value;
+        item.type = select.value;
       });
 
       typeCell.appendChild(select);
     }else{
       typeCell.appendChild(
-        textElement("span",item.type,"type-badge")
+        textEl("span",item.type,"type-badge")
       );
     }
 
-    // 菜名
-    const nameCell=document.createElement("td");
+    const nameCell = document.createElement("td");
     nameCell.appendChild(
-      textElement("span",item.menu,"dish-name")
+      textEl("span",item.menu,"dish-name")
     );
 
-    // 食材
-    const ingredientCell=document.createElement("td");
-    const ingredients=item.ingredients||[];
+    const ingredientCell = document.createElement("td");
+    const ingredients = item.ingredients || [];
 
     ingredientCell.appendChild(
       document.createTextNode(ingredients.join("、"))
     );
 
-    // 鸡蛋数量
     if(ingredients.includes("鸡蛋")){
-      const eggBox=document.createElement("div");
-      eggBox.className="egg-inline";
-
-      eggBox.appendChild(
-        textElement("span","🥚")
-      );
+      const eggBox = document.createElement("div");
+      eggBox.className = "egg-inline";
+      eggBox.appendChild(textEl("span","🥚"));
 
       if(editable){
-        const input=document.createElement("input");
-        input.type="number";
-        input.min="0";
-        input.max="99";
-        input.step="1";
-        input.className="egg-number";
-        input.value=item.eggs??1;
-        input.setAttribute(
-          "aria-label",item.menu+"使用鸡蛋数量"
-        );
-
-        input.addEventListener("input",()=>{
-          if(input.value==="")return;
-          item.eggs=validEggCount(input.value);
-        });
+        const input = document.createElement("input");
+        input.type = "number";
+        input.min = "0";
+        input.max = "99";
+        input.step = "1";
+        input.className = "egg-number";
+        input.value = item.eggs ?? 1;
 
         input.addEventListener("change",()=>{
-          item.eggs=validEggCount(input.value);
-          input.value=item.eggs;
+          item.eggs = validEggCount(input.value);
+          input.value = item.eggs;
+        });
+
+        input.addEventListener("input",()=>{
+          if(input.value!==""){
+            item.eggs = validEggCount(input.value);
+          }
         });
 
         eggBox.appendChild(input);
-        eggBox.appendChild(
-          textElement("span","个")
-        );
       }else{
         eggBox.appendChild(
-          textElement(
-            "span",
-            (item.eggs??1)+"个"
-          )
+          textEl("span",String(item.eggs ?? 1))
         );
       }
 
+      eggBox.appendChild(textEl("span","个"));
       ingredientCell.appendChild(eggBox);
     }
 
-    // 备注
-    const noteCell=document.createElement("td");
-    noteCell.textContent=item.note||"—";
+    const noteCell = document.createElement("td");
+    noteCell.textContent = item.note || "—";
 
     tr.append(
-      typeCell,
-      nameCell,
-      ingredientCell,
-      noteCell
+      typeCell,nameCell,ingredientCell,noteCell
     );
 
-    // 排序按钮
     if(editable){
-      const orderCell=document.createElement("td");
-      const controls=document.createElement("div");
-      controls.className="order-controls";
+      const orderCell = document.createElement("td");
+      const controls = document.createElement("div");
+      controls.className = "order-controls";
 
-      const up=textElement("button","↑","order-btn");
-      up.type="button";
-      up.disabled=index===0;
-      up.setAttribute(
-        "aria-label","将"+item.menu+"上移"
-      );
+      const up = textEl("button","↑","order-btn");
+      up.type = "button";
+      up.disabled = index===0;
 
-      const down=textElement("button","↓","order-btn");
-      down.type="button";
-      down.disabled=index===items.length-1;
-      down.setAttribute(
-        "aria-label","将"+item.menu+"下移"
-      );
+      const down = textEl("button","↓","order-btn");
+      down.type = "button";
+      down.disabled = index===items.length-1;
 
-      up.addEventListener("click",()=>{
-        moveDish(index,-1);
-      });
-
-      down.addEventListener("click",()=>{
-        moveDish(index,1);
-      });
+      up.addEventListener("click",()=>moveDish(index,-1));
+      down.addEventListener("click",()=>moveDish(index,1));
 
       controls.append(up,down);
       orderCell.appendChild(controls);
@@ -1173,134 +1447,107 @@ function buildMenuTable(items,editable=false){
   });
 
   table.appendChild(tbody);
-
-  // 历史表格只有四列
-  if(!editable){
-    table.classList.add("history-table");
-  }
-
   return table;
 }
 
-// 手动移动菜品
-function moveDish(index,direction){
-  const target=index+direction;
-
-  if(target<0||target>=currentMenu.length){
-    return;
-  }
-
-  // 先保存正在输入但尚未失焦的鸡蛋数量
-  document.querySelectorAll(
-    "#menuContent .egg-number"
-  ).forEach(input=>{
-    input.dispatchEvent(new Event("change"));
-  });
-
-  const temp=currentMenu[index];
-  currentMenu[index]=currentMenu[target];
-  currentMenu[target]=temp;
-
-  renderCurrentMenu();
-}
-
-// 重新显示当前菜单
 function renderCurrentMenu(){
-  const content=document.getElementById("menuContent");
-  content.replaceChildren();
+  $("menuContent").replaceChildren();
 
-  document.getElementById("menuTitle").textContent=
-    "📋 今日菜单（"+currentMenu.length+"道）";
+  $("menuTitle").textContent =
+    "今日菜单（" + currentMenu.length + "道）";
 
-  content.appendChild(
+  $("menuContent").appendChild(
     buildMenuTable(currentMenu,true)
   );
 }
 
-// 点击确定
-function openMenu(){
-  if(selectedDishes.size===0)return;
+function moveDish(index,direction){
+  const target = index + direction;
 
-  // 只在首次打开时建立菜单
-  // 返回修改后重新确定，保留仍选中的菜的调整
-  const previous=new Map(
-    currentMenu.map(item=>[item.id,item])
-  );
-
-  const chosen=recipes.filter(
-    r=>selectedDishes.has(r.id)
-  );
-
-  currentMenu=chosen.map(recipe=>{
-    if(previous.has(recipe.id)){
-      return previous.get(recipe.id);
-    }
-
-    const ingredients=getIngredients(recipe);
-
-    return {
-      id:recipe.id,
-      type:CATEGORIES.includes(recipe.type)
-        ?recipe.type:"正餐",
-      menu:recipe.menu,
-      ingredients:ingredients,
-      note:recipe.note,
-      eggs:ingredients.includes("鸡蛋")?1:null
-    };
-  });
-
-  renderCurrentMenu();
-
-  document.getElementById("menuModal")
-    .classList.add("show");
-}
-
-function closeMenu(){
-  document.getElementById("menuModal")
-    .classList.remove("show");
-}
-
-document.getElementById("confirmBtn")
-  .addEventListener("click",openMenu);
-
-document.getElementById("closeMenu")
-  .addEventListener("click",closeMenu);
-
-document.getElementById("backBtn")
-  .addEventListener("click",closeMenu);
-
-// 历史记录
-function getHistory(){
-  try{
-    const data=JSON.parse(
-      localStorage.getItem(STORAGE_KEY)||"[]"
-    );
-
-    return Array.isArray(data)?data:[];
-  }catch(error){
-    return [];
+  if(target<0 || target>=currentMenu.length){
+    return;
   }
-}
 
-function writeHistory(history){
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(history)
-  );
-}
-
-// 保存菜单
-function saveMenu(){
-  if(currentMenu.length===0)return;
-
-  // 确保最后输入的鸡蛋数量被保存
+  // 保存正在编辑的鸡蛋数量
   document.querySelectorAll(
     "#menuContent .egg-number"
   ).forEach(input=>{
     input.dispatchEvent(new Event("change"));
   });
 
-  const items=currentMenu.map(item=>({
+  const temp = currentMenu[index];
+  currentMenu[index] = currentMenu[target];
+  currentMenu[target] = temp;
+
+  renderCurrentMenu();
+}
+
+function openMenu(){
+  if(selectedDishes.size===0) return;
+
+  const previous = new Map(
+    currentMenu.map(item=>[item.id,item])
+  );
+
+  const chosen = recipes.filter(
+    r=>selectedDishes.has(r.id)
+  );
+
+  // 保留原有排序
+  const chosenMap = new Map(chosen.map(r=>[r.id,r]));
+
+  const ordered = [
+    ...currentMenu
+      .filter(item=>chosenMap.has(item.id))
+      .map(item=>chosenMap.get(item.id)),
+
+    ...chosen.filter(r=>!previous.has(r.id))
+  ];
+
+  currentMenu = ordered.map(recipe=>{
+    if(previous.has(recipe.id)){
+      return previous.get(recipe.id);
+    }
+
+    const ingredients = getIngredients(recipe);
+
+    return {
+      id:recipe.id,
+      type:CATEGORIES.includes(recipe.type)
+        ? recipe.type : "正餐",
+      menu:recipe.menu,
+      ingredients:ingredients,
+      note:recipe.note,
+      eggs:ingredients.includes("鸡蛋") ? 1 : null
+    };
+  });
+
+  renderCurrentMenu();
+  openModal("menuModal");
+}
+
+$("confirmBtn").addEventListener("click",openMenu);
+
+$("backBtn").addEventListener("click",()=>{
+  closeModal("menuModal");
+});
+
+// ---------- 保存历史菜单 ----------
+
+function getHistory(){
+  return readJSON(HISTORY_KEY,[]);
+}
+
+function saveMenu(){
+  if(!currentMenu.length) return;
+
+  document.querySelectorAll(
+    "#menuContent .egg-number"
+  ).forEach(input=>{
+    input.dispatchEvent(new Event("change"));
+  });
+
+  const items = currentMenu.map(item=>({
     type:item.type,
     menu:item.menu,
     ingredients:[...item.ingredients],
@@ -1308,88 +1555,74 @@ function saveMenu(){
     eggs:item.eggs
   }));
 
-  const now=new Date();
+  const history = getHistory();
 
-  const date=
-    now.getFullYear()+"-"+
-    String(now.getMonth()+1).padStart(2,"0")+"-"+
-    String(now.getDate()).padStart(2,"0");
-
-  const record={
-    id:Date.now(),
-    date:date,
+  history.unshift({
+    id:makeId(),
+    date:dateToday(),
     items:items
-  };
-
-  const history=getHistory();
-  history.unshift(record);
+  });
 
   try{
-    writeHistory(history);
-    closeMenu();
-    alert("✅ 菜单已保存");
+    writeJSON(HISTORY_KEY,history);
+    closeModal("menuModal");
+    alert("菜单已保存");
   }catch(error){
-    alert("保存失败：浏览器本地存储不可用。");
+    alert("保存失败：浏览器存储不可用或空间不足。");
   }
 }
 
-document.getElementById("saveBtn")
-  .addEventListener("click",saveMenu);
+$("saveBtn").addEventListener("click",saveMenu);
 
-// 查看历史
 function showHistory(){
-  const content=document.getElementById("historyContent");
+  const content = $("historyContent");
   content.replaceChildren();
 
-  const history=getHistory();
+  const history = getHistory();
 
-  if(history.length===0){
+  if(!history.length){
     content.appendChild(
-      textElement(
-        "p","还没有保存过菜单。","empty"
-      )
+      textEl("p","还没有保存过菜单。","empty")
     );
   }
 
   history.forEach(record=>{
-    const entry=document.createElement("div");
-    entry.className="history-entry";
+    const entry = document.createElement("div");
+    entry.className = "history-entry";
 
-    const dateOnly=String(record.date||"")
-      .split(" ")[0];
+    const date = String(record.date || "").split(" ")[0];
 
     entry.appendChild(
-      textElement(
+      textEl(
         "div",
-        dateOnly+"（"+record.items.length+"道）",
+        date + "（" + record.items.length + "道）",
         "history-date"
       )
     );
 
-    const preview=document.createElement("div");
+    const preview = document.createElement("div");
 
     record.items.forEach(item=>{
       preview.appendChild(
-        textElement(
-          "div","• "+item.menu,"info-row"
-        )
+        textEl("div","• " + item.menu,"info-row")
       );
     });
 
     entry.appendChild(preview);
 
-    const actions=document.createElement("div");
-    actions.className="history-actions";
+    const actions = document.createElement("div");
+    actions.className = "history-actions";
 
-    const viewBtn=textElement(
-      "button","查看详情"
+    const viewBtn = textEl(
+      "button","查看详情","small-btn"
     );
-    viewBtn.type="button";
 
-    const deleteBtn=textElement(
-      "button","删除记录"
+    const deleteBtn = textEl(
+      "button","删除记录","danger"
     );
-    deleteBtn.type="button";
+
+    viewBtn.type = "button";
+    deleteBtn.type = "button";
 
     viewBtn.addEventListener("click",()=>{
       preview.replaceChildren();
@@ -1398,7 +1631,7 @@ function showHistory(){
         buildMenuTable(record.items,false)
       );
 
-      viewBtn.disabled=true;
+      viewBtn.disabled = true;
     });
 
     deleteBtn.addEventListener("click",()=>{
@@ -1406,15 +1639,15 @@ function showHistory(){
         return;
       }
 
-      const updated=getHistory().filter(
-        x=>x.id!==record.id
-      );
-
       try{
-        writeHistory(updated);
+        writeJSON(
+          HISTORY_KEY,
+          getHistory().filter(x=>x.id!==record.id)
+        );
+
         showHistory();
       }catch(error){
-        alert("删除失败，无法更新本地存储。");
+        alert("删除失败。");
       }
     });
 
@@ -1423,104 +1656,453 @@ function showHistory(){
     content.appendChild(entry);
   });
 
-  document.getElementById("historyModal")
-    .classList.add("show");
+  openModal("historyModal");
 }
 
-function closeHistory(){
-  document.getElementById("historyModal")
-    .classList.remove("show");
+$("historyBtn").addEventListener("click",showHistory);
+
+// ---------- 本地添加菜品 ----------
+
+function loadCustomRecipes(){
+  const data = readJSON(CUSTOM_KEY,[]);
+
+  customRecipes = data
+    .filter(r=>
+      r &&
+      typeof r.menu==="string" &&
+      Array.isArray(r.ingredients)
+    )
+    .map(r=>({
+      id:String(r.id || makeId()),
+      menu:r.menu,
+      type:CATEGORIES.includes(r.type)
+        ? r.type : "正餐",
+      ingredients:r.ingredients.map(normalize),
+      note:String(r.note || ""),
+      status:r.status==="不推荐" ? "不推荐" : "推荐",
+      custom:true
+    }));
 }
 
-document.getElementById("historyBtn")
-  .addEventListener("click",showHistory);
+function refreshRecipes(){
+  rebuildRecipes();
+  makeIngredientList();
+  render();
+}
 
-document.getElementById("closeHistory")
-  .addEventListener("click",closeHistory);
+function openAddForm(recipe=null){
+  editingId = recipe ? recipe.id : null;
 
-document.getElementById("closeHistoryBottom")
-  .addEventListener("click",closeHistory);
+  $("addTitle").textContent =
+    recipe ? "修改菜品" : "添加菜品";
 
-// 弹窗外点击关闭
-["menuModal","historyModal"].forEach(id=>{
-  const modal=document.getElementById(id);
+  $("newMenu").value = recipe ? recipe.menu : "";
+  $("newType").value = recipe ? recipe.type : "正餐";
 
-  modal.addEventListener("click",event=>{
-    if(event.target===modal){
-      modal.classList.remove("show");
-    }
-  });
+  $("newIngredients").value = recipe
+    ? recipe.ingredients.join("、") : "";
+
+  $("newNote").value = recipe ? recipe.note : "";
+
+  $("newStatus").value = recipe
+    ? recipe.status : "推荐";
+
+  $("formMessage").textContent = "";
+
+  closeModal("manageModal");
+  openModal("addModal");
+}
+
+$("addBtn").addEventListener("click",()=>{
+  openAddForm();
 });
+
+function saveCustomRecipe(){
+  const menu = $("newMenu").value.trim();
+  const type = $("newType").value;
+  const ingredients = parseIngredients(
+    $("newIngredients").value
+  );
+
+  const note = $("newNote").value.trim();
+  const status = $("newStatus").value;
+
+  const message = $("formMessage");
+  message.textContent = "";
+
+  if(!menu){
+    message.textContent = "请填写菜单名称。";
+    return;
+  }
+
+  if(!ingredients.length){
+    message.textContent = "请填写至少一种必需食材。";
+    return;
+  }
+
+  if(ingredients.some(x=>excludedIngredients.has(x))){
+    message.textContent =
+      "包含已排除的食材，请调整后再保存。";
+    return;
+  }
+
+  const recipe = {
+    id:editingId || "local-" + makeId(),
+    menu,
+    type,
+    ingredients,
+    note,
+    status,
+    custom:true
+  };
+
+  const updated = [...customRecipes];
+
+  if(editingId){
+    const index = updated.findIndex(
+      r=>r.id===editingId
+    );
+
+    if(index<0){
+      message.textContent = "找不到要修改的菜品。";
+      return;
+    }
+
+    updated[index] = recipe;
+  }else{
+    updated.push(recipe);
+  }
+
+  try{
+    writeJSON(CUSTOM_KEY,updated);
+    customRecipes = updated;
+
+    currentMenu = currentMenu.filter(
+      item=>item.id!==recipe.id
+    );
+
+    closeModal("addModal");
+    refreshRecipes();
+
+    alert(editingId ? "菜品已更新" : "菜品已添加");
+    editingId = null;
+  }catch(error){
+    message.textContent =
+      "保存失败：浏览器存储不可用或空间不足。";
+  }
+}
+
+$("saveRecipeBtn").addEventListener(
+  "click",saveCustomRecipe
+);
+
+$("recipeForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  saveCustomRecipe();
+});
+
+function showManage(){
+  const content = $("manageContent");
+  content.replaceChildren();
+
+  if(!customRecipes.length){
+    content.appendChild(
+      textEl("p","还没有添加自定义菜品。","empty")
+    );
+  }
+
+  customRecipes.forEach(recipe=>{
+    const entry = document.createElement("div");
+    entry.className = "custom-entry";
+
+    entry.appendChild(
+      textEl("strong",recipe.menu)
+    );
+
+    entry.appendChild(
+      textEl("div","类别：" + recipe.type,"info-row")
+    );
+
+    entry.appendChild(
+      textEl(
+        "div",
+        "食材：" + recipe.ingredients.join("、"),
+        "info-row"
+      )
+    );
+
+    if(recipe.note){
+      entry.appendChild(
+        textEl("div","备注：" + recipe.note,"info-row")
+      );
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "history-actions";
+
+    const editBtn = textEl(
+      "button","修改","small-btn"
+    );
+
+    const deleteBtn = textEl(
+      "button","删除","danger"
+    );
+
+    editBtn.type = "button";
+    deleteBtn.type = "button";
+
+    editBtn.addEventListener("click",()=>{
+      openAddForm(recipe);
+    });
+
+    deleteBtn.addEventListener("click",()=>{
+      if(!confirm("确定删除这道自定义菜品吗？")){
+        return;
+      }
+
+      const updated = customRecipes.filter(
+        r=>r.id!==recipe.id
+      );
+
+      try{
+        writeJSON(CUSTOM_KEY,updated);
+        customRecipes = updated;
+
+        selectedDishes.delete(recipe.id);
+        currentMenu = currentMenu.filter(
+          item=>item.id!==recipe.id
+        );
+
+        refreshRecipes();
+        showManage();
+      }catch(error){
+        alert("删除失败。");
+      }
+    });
+
+    actions.append(editBtn,deleteBtn);
+    entry.appendChild(actions);
+    content.appendChild(entry);
+  });
+
+  openModal("manageModal");
+}
+
+$("manageBtn").addEventListener("click",showManage);
+
+// ---------- JSON备份 ----------
+
+function exportBackup(){
+  const backup = {
+    app:"fridge-menu",
+    version:1,
+    exportedAt:new Date().toISOString(),
+    customRecipes:customRecipes,
+    history:getHistory()
+  };
+
+  const json = JSON.stringify(backup,null,2);
+
+  const blob = new Blob(
+    [json],
+    {type:"application/json;charset=utf-8"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "冰箱菜单备份_" + dateToday() + ".json";
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+$("exportBtn").addEventListener(
+  "click",exportBackup
+);
+
+// ---------- 导入恢复 ----------
+
+$("importBtn").addEventListener("click",()=>{
+  $("backupFile").value = "";
+  $("backupFile").click();
+});
+
+$("backupFile").addEventListener(
+  "change",async event=>{
+    const file = event.target.files[0];
+    if(!file) return;
+
+    if(file.size>5*1024*1024){
+      alert("备份文件超过5MB，请检查文件。");
+      return;
+    }
+
+    let backup;
+
+    try{
+      backup = JSON.parse(await file.text());
+    }catch(error){
+      alert("文件不是有效的JSON备份。");
+      return;
+    }
+
+    if(
+      !backup ||
+      backup.app!=="fridge-menu" ||
+      backup.version!==1 ||
+      !Array.isArray(backup.customRecipes) ||
+      !Array.isArray(backup.history)
+    ){
+      alert("备份文件格式不正确。");
+      return;
+    }
+
+    // 校验自定义菜品
+    const validRecipes = backup.customRecipes.every(r=>
+      r &&
+      typeof r.id==="string" &&
+      typeof r.menu==="string" &&
+      r.menu.length<=200 &&
+      CATEGORIES.includes(r.type) &&
+      Array.isArray(r.ingredients) &&
+      r.ingredients.length<=100 &&
+      r.ingredients.every(x=>
+        typeof x==="string" && x.length<=100
+      ) &&
+      typeof r.note==="string" &&
+      r.note.length<=5000
+    );
+
+    // 校验历史菜单
+    const validHistory = backup.history.every(record=>
+      record &&
+      typeof record.date==="string" &&
+      Array.isArray(record.items) &&
+      record.items.length<=1000 &&
+      record.items.every(item=>
+        item &&
+        typeof item.menu==="string" &&
+        typeof item.type==="string" &&
+        Array.isArray(item.ingredients) &&
+        item.ingredients.every(x=>typeof x==="string")
+      )
+    );
+
+    if(!validRecipes || !validHistory){
+      alert("备份内容不符合要求。");
+      return;
+    }
+
+    const proceed = confirm(
+      "导入将替换当前手机中的自定义菜品和历史菜单。\n\n" +
+      "建议先导出当前备份。\n\n确定继续吗？"
+    );
+
+    if(!proceed) return;
+
+    // 先检查两个存储值能否写入。
+    // 失败时尝试恢复原数据。
+    const oldCustom = localStorage.getItem(CUSTOM_KEY);
+    const oldHistory = localStorage.getItem(HISTORY_KEY);
+
+    try{
+      writeJSON(CUSTOM_KEY,backup.customRecipes);
+      writeJSON(HISTORY_KEY,backup.history);
+
+      loadCustomRecipes();
+
+      selectedDishes.clear();
+      currentMenu = [];
+
+      refreshRecipes();
+
+      alert(
+        "恢复成功！\n" +
+        "自定义菜品：" + customRecipes.length + "道\n" +
+        "历史菜单：" + getHistory().length + "条"
+      );
+    }catch(error){
+      try{
+        if(oldCustom===null){
+          localStorage.removeItem(CUSTOM_KEY);
+        }else{
+          localStorage.setItem(CUSTOM_KEY,oldCustom);
+        }
+
+        if(oldHistory===null){
+          localStorage.removeItem(HISTORY_KEY);
+        }else{
+          localStorage.setItem(HISTORY_KEY,oldHistory);
+        }
+
+        loadCustomRecipes();
+        refreshRecipes();
+      }catch(restoreError){}
+
+      alert("导入失败，可能是浏览器存储空间不足。");
+    }
+  }
+);
+
+// ---------- 弹窗关闭 ----------
+
+document.querySelectorAll("[data-close]")
+  .forEach(button=>{
+    button.addEventListener("click",()=>{
+      closeModal(button.dataset.close);
+    });
+  });
+
+document.querySelectorAll(".modal")
+  .forEach(modal=>{
+    modal.addEventListener("click",event=>{
+      if(event.target===modal){
+        closeModal(modal.id);
+      }
+    });
+  });
 
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape"){
-    closeMenu();
-    closeHistory();
+    document.querySelectorAll(".modal.show")
+      .forEach(modal=>closeModal(modal.id));
   }
 });
 
-// 读取菜谱
-async function loadRecipes(){
+// ---------- 启动 ----------
+
+async function init(){
+  // 先读取本地新增菜品
+  loadCustomRecipes();
+  rebuildRecipes();
+
+  // 再读取GitHub原始CSV
   try{
-    const response=await fetch(
-      encodeURI(CSV_FILE)+"?v="+Date.now(),
-      {cache:"no-store"}
-    );
-
-    if(!response.ok){
-      throw new Error("HTTP "+response.status);
-    }
-
-    const text=await response.text();
-    const rows=parseCSV(text);
-
-    if(rows.length<2){
-      throw new Error("菜谱文件为空");
-    }
-
-    const headers=rows[0].map(x=>x.trim());
-    const index=name=>headers.indexOf(name);
-
-    const mi=index("菜单");
-    const ti=index("类型");
-    const ii=index("必需食材");
-    const ni=index("备注");
-    const si=index("状态");
-
-    if(mi<0||ti<0||ii<0){
-      throw new Error("CSV缺少必要列");
-    }
-
-    recipes=rows.slice(1)
-      .filter(row=>row[mi]&&row[ii])
-      .map((row,index)=>({
-        id:String(index),
-        menu:row[mi].trim(),
-        type:(row[ti]||"").trim(),
-
-        ingredients:(row[ii]||"")
-          .split(/[,，、]/)
-          .map(x=>x.trim())
-          .filter(Boolean),
-
-        note:ni>=0?(row[ni]||"").trim():"",
-        status:si>=0?(row[si]||"").trim():"推荐"
-      }));
-
-    makeIngredientList();
-    render();
-
+    await loadCSV();
+    refreshRecipes();
   }catch(error){
-    document.getElementById("count")
-      .textContent="菜谱读取失败";
+    // CSV失败时仍可使用本地菜品
+    refreshRecipes();
 
-    document.getElementById("results")
-      .textContent=
-      "请检查CSV文件名和位置："+error.message;
+    $("count").textContent = "原始菜谱读取失败";
+
+    $("results").prepend(
+      textEl(
+        "div",
+        "无法读取CSV：" + error.message,
+        "empty"
+      )
+    );
   }
 }
 
-loadRecipes();
+init();
+
 </script>
 </body>
 </html>
