@@ -16,40 +16,40 @@ header h1{font-size:20px;margin:0}
 header p{font-size:12px;color:#758276;margin:5px 0 0}
 .toolbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin-top:10px}
 .toolbar button{min-width:0;padding:8px 1px;border:1px solid #b9d3b8;border-radius:6px;background:#f0f8ef;color:#28713c;font-size:clamp(9px,2.5vw,12px);white-space:nowrap}
-.layout{display:grid;grid-template-columns:35% 65%;height:calc(100dvh - 140px);min-height:250px;overflow:hidden}
-.left,.right{padding:7px;overflow-y:auto;min-width:0}
+.layout{display:grid;grid-template-columns:30% 70%;height:calc(100dvh - 140px);min-height:250px;overflow:hidden}
+.left,.right{padding:6px;overflow-y:auto;min-width:0}
 .left{background:#edf5ec;border-right:1px solid #dbe8d9}
 .right{background:white;display:flex;flex-direction:column}
-h2{font-size:15px;margin:8px 0 12px}
-.search,.menu-search{width:100%;min-width:0;padding:10px 6px;border:1px solid #cbd8ca;border-radius:10px;background:white;font-size:12px}
-.menu-search{padding:11px 9px;border-color:#9fc9a2;background:#f8fff7;font-size:13px;margin-bottom:9px}
-.category{margin-top:10px;border-radius:11px;background:white;overflow:hidden}
-.category summary{padding:11px 6px;font-weight:bold;font-size:13px;cursor:pointer}
-.ingredients{padding:4px 5px 9px}
-.ingredient{display:flex;gap:5px;align-items:center;padding:6px 0;font-size:12px;overflow-wrap:anywhere;word-break:break-word}
+h2{font-size:14px;margin:8px 0 12px}
+.search,.menu-search{width:100%;min-width:0;padding:9px 5px;border:1px solid #cbd8ca;border-radius:9px;background:white;font-size:12px}
+.menu-search{padding:10px 8px;border-color:#9fc9a2;background:#f8fff7;font-size:13px;margin-bottom:6px}
+.category{margin-top:8px;border-radius:9px;background:white;overflow:hidden}
+.category summary{padding:9px 4px;font-weight:bold;font-size:12px;cursor:pointer;overflow-wrap:anywhere}
+.ingredients{padding:3px 4px 7px}
+.ingredient{display:flex;gap:4px;align-items:center;padding:5px 0;font-size:11px;overflow-wrap:anywhere;word-break:break-word}
 .ingredient span{min-width:0}
-.ingredient input{accent-color:#398a4c;width:17px;height:17px;flex-shrink:0}
+.ingredient input{accent-color:#398a4c;width:16px;height:16px;flex-shrink:0}
 .ingredient.checked{color:#28713c;font-weight:600}
-.clear{width:100%;margin-top:15px;padding:11px 3px;border:0;border-radius:10px;background:#d6ead6;color:#246a36;font-weight:bold;font-size:12px}
-.tabs{display:flex;flex-direction:column;gap:6px;background:#eef3ed;border-radius:12px;padding:5px}
-.tabs button{width:100%;padding:10px 3px;border:0;border-radius:9px;background:transparent;font-size:14px}
+.clear{width:100%;margin-top:12px;padding:9px 2px;border:0;border-radius:9px;background:#d6ead6;color:#246a36;font-weight:bold;font-size:11px}
+.tabs{display:flex;flex-direction:column;gap:3px;background:#eef3ed;border-radius:9px;padding:3px}
+.tabs button{width:100%;height:28px;padding:2px;border:0;border-radius:7px;background:transparent;font-size:12px}
 .tabs button.active{background:#398a4c;color:white;font-weight:bold}
-.count{margin:12px 0 10px;font-size:13px;font-weight:bold}
+.count{margin:9px 0 7px;font-size:12px;font-weight:bold}
 .results-scroll{flex:1;min-height:0;overflow-y:auto}
-.card{display:flex;gap:7px;border:1px solid #e2e9e1;border-radius:12px;padding:9px 7px;margin-bottom:9px;background:white}
+.card{display:flex;gap:6px;border:1px solid #e2e9e1;border-radius:10px;padding:7px 6px;margin-bottom:7px;background:white}
 .card.selected{border-color:#398a4c;background:#f3faf2}
-.dish-check{width:19px;height:19px;accent-color:#398a4c;flex-shrink:0;margin-top:3px}
+.dish-check{width:18px;height:18px;accent-color:#398a4c;flex-shrink:0;margin-top:2px}
 .card-body{flex:1;min-width:0}
-.card h3{margin:0 0 8px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
-.tags{display:flex;flex-wrap:wrap;gap:5px}
-.tag{background:#e8f3e5;color:#426c43;padding:4px 6px;border-radius:20px;font-size:11px}
+.card h3{margin:0 0 5px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{background:#e8f3e5;color:#426c43;padding:3px 5px;border-radius:20px;font-size:10px}
 .missing{background:#fff0da;color:#a66a22}
-.note{color:#888;font-size:11px;margin-top:8px;line-height:1.5}
-.extra{background:#fff5e5;padding:11px;border-radius:12px;margin-top:18px}
-.extra summary{font-size:13px;font-weight:bold;cursor:pointer}
+.note{color:#888;font-size:10px;margin-top:6px;line-height:1.5}
+.extra{background:#fff5e5;padding:9px;border-radius:10px;margin-top:12px}
+.extra summary{font-size:12px;font-weight:bold;cursor:pointer}
 .empty{font-size:12px;color:#829085;line-height:1.8;padding:12px 0}
-.confirm-area{padding-top:9px;border-top:1px solid #e5ebe4}
-.confirm-btn,.primary{width:100%;padding:12px;background:#398a4c;color:white;border:0;border-radius:10px;font-weight:bold}
+.confirm-area{padding-top:7px;border-top:1px solid #e5ebe4}
+.confirm-btn,.primary{width:100%;padding:11px;background:#398a4c;color:white;border:0;border-radius:9px;font-weight:bold}
 .confirm-btn:disabled{background:#aebcaf}
 .secondary{padding:10px;background:white;color:#28713c;border:1px solid #398a4c;border-radius:9px}
 .small-btn{border:1px solid #b9d3b8;background:#edf7ec;color:#28713c;padding:7px 10px;border-radius:7px;font-size:12px}
@@ -65,41 +65,22 @@ h2{font-size:15px;margin:8px 0 12px}
 .modal-content{padding:10px;overflow-y:auto;flex:1;min-height:0}
 .modal-footer{display:flex;gap:9px;padding:12px;border-top:1px solid #e5ebe4}
 .modal-footer button{flex:1}
-
-/* 今日菜单：每道菜自动高度，拖动排序 */
 .menu-list{display:flex;flex-direction:column;gap:6px}
-.menu-row{
- display:grid;
- grid-template-columns:minmax(65px,18%) minmax(0,1fr) 34px;
- align-items:start;
- gap:6px;
- padding:8px 6px;
- border:1px solid #dce7db;
- border-radius:9px;
- background:white;
- min-height:0;
-}
+.menu-row{display:grid;grid-template-columns:65px minmax(0,1fr) 34px;align-items:start;gap:5px;padding:7px 5px;border:1px solid #dce7db;border-radius:9px;background:white;min-height:0}
+.menu-row.readonly{grid-template-columns:65px minmax(0,1fr)}
 .menu-row.dragging{opacity:.45;background:#e4f3e2}
 .menu-row.drop-before{border-top:3px solid #398a4c}
 .menu-row.drop-after{border-bottom:3px solid #398a4c}
 .menu-info{min-width:0;overflow-wrap:anywhere}
-.menu-name{font-size:13px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
-.menu-ingredients{font-size:11px;color:#657466;line-height:1.5;margin-top:3px;overflow-wrap:anywhere}
-.menu-note{font-size:11px;color:#888;line-height:1.5;margin-top:3px;overflow-wrap:anywhere}
+.menu-name{font-size:13px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.menu-note{font-size:11px;color:#888;line-height:1.4;margin-top:3px;overflow-wrap:anywhere}
 .type-select{width:100%;min-width:0;border:1px solid #a8c9aa;border-radius:6px;background:#f0f8ef;color:#286e3b;padding:5px 1px;font-size:11px}
 .type-badge{display:inline-block;background:#e8f3e5;color:#28713c;padding:4px;border-radius:6px;font-size:11px}
-.drag-handle{
- display:flex;align-items:center;justify-content:center;
- width:34px;min-height:38px;
- border:0;border-radius:7px;
- background:#e8f3e5;color:#398a4c;
- font-size:22px;line-height:1;
- cursor:grab;touch-action:none;user-select:none;
-}
+.drag-handle{display:flex;align-items:center;justify-content:center;width:34px;min-height:36px;border:0;border-radius:7px;background:#e8f3e5;color:#398a4c;font-size:22px;line-height:1;cursor:grab;touch-action:none;user-select:none}
 .drag-handle:active{cursor:grabbing}
-.egg-inline{display:inline-flex;align-items:center;gap:3px;margin-top:4px;background:#fff3df;padding:3px;border-radius:6px;font-size:11px}
-.egg-number{width:40px;padding:3px 1px;border:1px solid #d9c8a8;border-radius:5px;text-align:center;font-size:12px}
 .drag-hint{font-size:11px;color:#738174;margin:0 0 9px}
+.egg-inline{display:inline-flex;align-items:center;gap:4px;margin-top:4px;background:#fff3df;padding:3px 5px;border-radius:6px;font-size:11px}
+.egg-number{width:38px;padding:3px 1px;border:1px solid #d9c8a8;border-radius:5px;text-align:center;font-size:12px}
 .history-entry,.custom-entry{border:1px solid #e2e9e1;border-radius:11px;padding:12px;margin-bottom:10px}
 .history-date{font-size:13px;font-weight:bold;color:#28713c;margin-bottom:8px}
 .history-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -114,15 +95,6 @@ h2{font-size:15px;margin:8px 0 12px}
 .manage-summary{font-size:12px;color:#66776a;margin-bottom:12px}
 .source-tag{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:6px;background:#e8f3e5;color:#28713c;font-size:10px}
 .source-tag.local{background:#fff3df;color:#9a641d}
-@media(max-width:400px){
-.left,.right{padding:6px}
-.card{padding:8px 5px}
-.card h3{font-size:12px}
-.dish-check{width:17px;height:17px}
-.menu-row{grid-template-columns:65px minmax(0,1fr) 34px;gap:4px;padding:7px 4px}
-.menu-name{font-size:12px}
-.egg-number{width:36px}
-}
 </style>
 </head>
 <body>
@@ -146,7 +118,6 @@ h2{font-size:15px;margin:8px 0 12px}
 <div id="categories"></div>
 <button class="clear" id="clear" type="button">清空选择</button>
 </aside>
-
 <main class="right">
 <input class="menu-search" id="menuSearch" type="search" placeholder="🔎 搜索菜单" aria-label="搜索全部菜单">
 <div class="tabs">
@@ -198,7 +169,7 @@ h2{font-size:15px;margin:8px 0 12px}
 <div class="modal-box">
 <div class="modal-header">
 <h2 id="addTitle">添加菜品</h2>
-<button class="close-btn" data-close="addModal" type="button" aria-label="关闭">×</button>
+<button class="close-btn" data-close="addModal" type="button">×</button>
 </div>
 <div class="modal-content">
 <form id="recipeForm">
@@ -234,7 +205,7 @@ h2{font-size:15px;margin:8px 0 12px}
 <div class="modal-box">
 <div class="modal-header">
 <h2 id="manageTitle">管理全部菜品</h2>
-<button class="close-btn" data-close="manageModal" type="button" aria-label="关闭">×</button>
+<button class="close-btn" data-close="manageModal" type="button">×</button>
 </div>
 <div class="modal-content">
 <input id="manageSearch" class="manage-search" type="search" placeholder="搜索菜名或食材">
@@ -408,6 +379,11 @@ function validEggCount(value){
 if(String(value).trim()==="")return 1;
 const n=Number(value);
 return Number.isFinite(n)?Math.max(0,Math.min(99,Math.floor(n))):1;
+}
+
+/* 鸡蛋数量用数字 */
+function eggText(n){
+return "鸡蛋 "+validEggCount(n)+" 个";
 }
 
 /* CSV */
@@ -716,10 +692,10 @@ render();
 });
 $("search").addEventListener("input",applySearch);
 
-/* 今日菜单：自动高度 + 手机触摸拖动排序 */
+/* 今日菜单：鸡蛋用汉字，数量用数字 */
 function createMenuRow(item,index,editable){
 const row=document.createElement("div");
-row.className="menu-row";
+row.className="menu-row"+(editable?"":" readonly");
 row.dataset.index=String(index);
 
 const typeCell=document.createElement("div");
@@ -745,31 +721,30 @@ info.className="menu-info";
 info.appendChild(textEl("div",item.menu,"menu-name"));
 
 const ingredients=item.ingredients||[];
-if(ingredients.length){
-info.appendChild(textEl(
-"div",ingredients.join("、"),"menu-ingredients"
-));
-}
 
 if(ingredients.includes("鸡蛋")){
 const box=document.createElement("div");
 box.className="egg-inline";
-box.appendChild(textEl("span","🥚"));
+
 if(editable){
+box.appendChild(textEl("span","鸡蛋"));
 const input=document.createElement("input");
 input.type="number";
 input.min="0";input.max="99";input.step="1";
 input.className="egg-number";
 input.value=item.eggs??1;
+input.setAttribute("aria-label",item.menu+"鸡蛋数量");
+input.addEventListener("input",()=>{
+if(input.value!=="")item.eggs=validEggCount(input.value);
+});
 input.addEventListener("change",()=>{
 item.eggs=validEggCount(input.value);
 input.value=item.eggs;
 });
-box.appendChild(input);
+box.append(input,textEl("span","个"));
 }else{
-box.appendChild(textEl("span",String(item.eggs??1)));
+box.appendChild(textEl("span",eggText(item.eggs??1)));
 }
-box.appendChild(textEl("span","个"));
 info.appendChild(box);
 }
 
@@ -796,13 +771,11 @@ input.dispatchEvent(new Event("change"));
 }
 
 let dragState=null;
-
 function clearDropMarks(){
 document.querySelectorAll("#menuContent .menu-row").forEach(row=>{
 row.classList.remove("drop-before","drop-after","dragging");
 });
 }
-
 function setupDrag(handle,row,index){
 handle.addEventListener("pointerdown",event=>{
 if(event.button!==0)return;
@@ -810,67 +783,52 @@ event.preventDefault();
 saveMenuEdits();
 dragState={
 pointerId:event.pointerId,
-from:index,
-to:index,
-after:false,
-startY:event.clientY,
-moved:false
+from:index,to:index,after:false,
+startY:event.clientY,moved:false
 };
 handle.setPointerCapture(event.pointerId);
 row.classList.add("dragging");
 });
-
 handle.addEventListener("pointermove",event=>{
 if(!dragState||dragState.pointerId!==event.pointerId)return;
-if(Math.abs(event.clientY-dragState.startY)>5){
-dragState.moved=true;
-}
+if(Math.abs(event.clientY-dragState.startY)>5)dragState.moved=true;
 if(!dragState.moved)return;
-
 clearDropMarks();
 row.classList.add("dragging");
-
 const container=$("menuContent");
 const bounds=container.getBoundingClientRect();
 if(event.clientY<bounds.top+35)container.scrollTop-=12;
 if(event.clientY>bounds.bottom-35)container.scrollTop+=12;
-
 const rows=[...document.querySelectorAll("#menuContent .menu-row")];
 let target=rows.find(r=>{
 const b=r.getBoundingClientRect();
 return event.clientY>=b.top&&event.clientY<=b.bottom;
 });
-
 if(!target){
 target=event.clientY<rows[0].getBoundingClientRect().top
 ?rows[0]:rows[rows.length-1];
 }
 if(!target)return;
-
 const b=target.getBoundingClientRect();
 const after=event.clientY>b.top+b.height/2;
 dragState.to=Number(target.dataset.index);
 dragState.after=after;
 target.classList.add(after?"drop-after":"drop-before");
 });
-
 function finishDrag(event){
 if(!dragState||dragState.pointerId!==event.pointerId)return;
 const state=dragState;
 dragState=null;
 clearDropMarks();
-
 if(!state.moved)return;
 let insertAt=state.to+(state.after?1:0);
 if(insertAt>state.from)insertAt--;
 insertAt=Math.max(0,Math.min(currentMenu.length-1,insertAt));
 if(insertAt===state.from)return;
-
 const [moved]=currentMenu.splice(state.from,1);
 currentMenu.splice(insertAt,0,moved);
 renderCurrentMenu();
 }
-
 handle.addEventListener("pointerup",finishDrag);
 handle.addEventListener("pointercancel",()=>{
 dragState=null;
